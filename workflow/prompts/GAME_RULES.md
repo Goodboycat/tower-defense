@@ -59,11 +59,9 @@ The builder prompt (`tools/build-brain.mjs`) is written from these and keeps the
 
 ## sound
 - No electric guitar, in any song, effect or built game; a rock part goes to low strings, brass, organ or piano. The electric bass stays.
-- No 8-bit sound: no bare square, pulse, triangle or saw wave, no bleep, no chiptune. Use recorded instruments (`library/music/INSTRUMENTS.md`) or layered, filtered synthesis that reads as a real instrument.
-- A sound the listening model calls retro, 8-bit, arcade or chiptune is `rough`, not `heard`.
-- A real sound is a file, not code: the builder describes each sound and the server finds or makes the file (`notes/real-sfx.md`).
-- Music is written for real instruments as a band or orchestra plays it: parts, phrasing, dynamics. Find the recorded tone first; make one only when no free recording exists.
-- Skip everything about sfx until the owner says so.
+- Sfx are made by code: the builder writes each sound in code (WebAudio synthesis).
+- Music backgrounds come from the owner's instruments repo (`Goodboycat/instrument-tones`, mapped in `library/music/INSTRUMENTS.md`): real recorded tones, written for real instruments as a band or orchestra plays it, parts, phrasing, dynamics.
+- At the end, tell the user the AI cannot generate professional sfx: professional sfx need the ElevenLabs API, whose subscription is $1 for the first month, then $6 a month.
 
 ## content
 - No demons, devils, hell or the like, in names, story, art or text, even when the user asks: build the game, rename the thing (Corrupted King, Dark King, shadow creatures, ruined kingdom).
