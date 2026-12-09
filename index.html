@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tower Defense</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #141a13; color: #f2e8d5; font-family: system-ui, sans-serif; }
+  #game-wrap { max-width: 640px; margin: 0 auto; padding: 8px; }
+  canvas#c { display: block; width: 100%; height: auto; border: 3px solid #241a12; border-radius: 10px; touch-action: none; background: #1d2b1f; }
+  /* HUD: icons only over play (segment 14, rule 13) */
+  #hud { display: flex; align-items: center; gap: 10px; margin: 8px 0; min-height: 48px; }
+  .readout { display: flex; align-items: center; gap: 4px; }
+  .readout span { font-size: 20px; font-weight: 700; min-width: 2ch; }
+  #lanterns { display: flex; gap: 2px; margin-left: auto; }
+  /* Wood and brass: the hero's material (rule 2) */
+  button { font-family: inherit; cursor: pointer; }
+  .icon-btn, .tower-btn {
+    background: linear-gradient(#a06b3f, #7a5230);
+    border: 3px solid #241a12; border-radius: 10px;
+    box-shadow: inset 0 0 0 2px #c9a227;
+    min-width: 48px; min-height: 48px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    color: #f2e8d5; font-size: 18px; font-weight: 700;
+  }
+  .tower-btn.selected { box-shadow: inset 0 0 0 2px #ffe9a3, 0 0 10px #ffb347; }
+  .tower-btn.poor { opacity: 0.45; }
+  #tower-bar { display: flex; gap: 8px; margin: 4px 0; }
+  /* The start sign, part of the first scene (rule 3) — below the
+     garden, so it never covers a buildable cell */
+  #sign {
+    display: block; margin: 6px auto;
+    background: linear-gradient(#a06b3f, #7a5230);
+    border: 3px solid #241a12; border-radius: 12px;
+    box-shadow: inset 0 0 0 2px #c9a227, 0 4px 0 #241a12;
+    padding: 12px 26px; font-size: 22px; font-weight: 800; color: #f2e8d5;
+    animation: pulse 1.2s ease-in-out 3;
+  }
+  #sign.hidden { display: none; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  #hint { text-align: center; font-size: 14px; color: #c9b896; margin: 4px 0; }
+  #hint.hidden { display: none; }
+  /* Overlays: words with icons beside them (segment 14 step 5) */
+  .overlay {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(10, 14, 9, 0.72); z-index: 10;
+  }
+  .overlay.hidden { display: none; }
+  .panel {
+    background: linear-gradient(#a06b3f, #7a5230);
+    border: 3px solid #241a12; border-radius: 14px;
+    box-shadow: inset 0 0 0 2px #c9a227;
+    padding: 24px 28px; text-align: center; max-width: 86vw;
+  }
+  .panel h2 { font-size: 26px; margin-bottom: 10px; }
+  .panel p { font-size: 16px; margin-bottom: 12px; }
+  .panel .row { display: flex; gap: 10px; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
+  .panel button {
+    background: linear-gradient(#c9a227, #8a6d1a);
+    border: 3px solid #241a12; border-radius: 10px;
+    padding: 10px 18px; font-size: 18px; font-weight: 700; color: #241a12;
+  }
+  .panel label { display: flex; align-items: center; gap: 8px; font-size: 16px; margin: 8px 0; }
+  .panel input[type="checkbox"] { width: 22px; height: 22px; }
+  #stage { position: relative; }
+</style>
+</head>
+<body>
+<div id="game-wrap">
+  <div id="stage">
+    <canvas id="c" width="576" height="384"></canvas>
+  </div>
+  <button id="sign" aria-label="Begin">&#9873; Begin</button>
+  <div id="hint">Tap the sign to begin</div>
+  <div id="hud"></div>
+  <div id="tower-bar"></div>
+</div>
+
+<div id="overlay-pause" class="overlay hidden">
+  <div class="panel">
+    <h2>&#9208; Paused</h2>
+    <p>The garden waits.</p>
+    <div class="row">
+      <button id="btn-resume">Resume</button>
+      <button id="btn-restart-pause">Restart</button>
+    </div>
+  </div>
+</div>
+
+<div id="overlay-settings" class="overlay hidden">
+  <div class="panel">
+    <h2>&#9881; Settings</h2>
+    <label><input type="checkbox" id="opt-motion"> Reduce motion and flashes</label>
+    <p>Sound is off for now, by the owner's word.</p>
+    <div class="row"><button id="btn-close-settings">Done</button></div>
+  </div>
+</div>
+
+<div id="overlay-fail" class="overlay hidden">
+  <div class="panel">
+    <h2>&#128293; The lantern fell</h2>
+    <p>Flames left: <span id="fail-flames">0</span> &middot; Gold kept: <span id="fail-gold">0</span></p>
+    <div class="row"><button id="btn-restart-fail">Try again</button></div>
+  </div>
+</div>
+
+<div id="overlay-win" class="overlay hidden">
+  <div class="panel">
+    <h2>&#127881; The garden holds</h2>
+    <p>Every attack turned back. Gold kept: <span id="win-gold">0</span></p>
+    <div class="row"><button id="btn-restart-win">Play again</button></div>
+  </div>
+</div>
+
+<script src="js/rng.js"></script>
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/enemies.js"></script>
+<script src="js/towers.js"></script>
+<script src="js/waves.js"></script>
+<script src="js/feel.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

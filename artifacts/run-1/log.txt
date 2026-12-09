@@ -1,0 +1,11 @@
+desktop initial: {"frame":38,"gold":150,"flames":20,"attack":0,"attacksCleared":0,"kills":0,"towers":0,"enemies":0,"won":false,"lost":false,"state":"title","ember":{"x":518,"y":320}}
+canvas colours: 61
+after build: towers=1 gold=100
+after opening: state=playing attack=1
+attack 1, +9s: enemies=1 kills=4 gold=124 flames=20
+after cannon: towers=2 gold=24
+fail reached: true state=over
+restart: 308ms state=title flames=20 gold=150
+mobile after build: towers=1 gold=75
+mobile attack 1: state=playing enemies=4 kills=0
+console/page/request errors: 0

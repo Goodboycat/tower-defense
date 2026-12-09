@@ -15,7 +15,8 @@ Why: one-line arcade prompt; tower defense is named in the router's Type 2 list;
 - 2026-12-09 No audio at all: sound is on hold by the owner's standing instruction (skip sfx until he says so). Rules 19/20 music parts and segment 13 are out of scope until he lifts the hold. No demons/devils/hell anywhere; no electric guitar anywhere (moot with no audio).
 - 2026-12-09 Hero and material: Ember, a small firefly-keeper, defends his lantern. The game's material is carved emberwood + brass + glow: UI panels are emberwood planks with brass rivets; towers are wooden with faces; enemies are garden pests with faces.
 - 2026-12-09 Places (rule 17, layer 3): Moss Garden (waves 1-4) and Ember Hollow (waves 5-8). Each place has its own enemy types, none shared. The place changes in play with no cut at wave 5.
-- 2026-12-09 Rule 15 (built, not said): the plan word "wave" never appears on screen. Wave progress is shown as a row of 8 small lantern icons that light up as attacks are survived, with no counts and no words.
+- 2026-12-09 Step 2 fixes found by the proof: building was blocked in the title scene (the first scene must let the player set up, so building is allowed there); the start sign covered the middle of the garden and swallowed taps meant for cells, so it moved below the garden; its pulse ran forever, so Playwright never saw it as stable — it now pulses three times.
+- 2026-12-09 Rule 15 (built, not said): the plan word "wave" never appears on screen. Wave progress is shown as lit lantern icons that join the row as attacks are survived — no empty slots, no total, no counts, no words.
 
 ## Guesses the user has not confirmed
 - Tower costs: Dart 50, Cannon 100, Frost 75 (guessed, from the genre's best-known games).
@@ -38,9 +39,8 @@ Why: one-line arcade prompt; tower defense is named in the router's Type 2 list;
 ## Steps
 - [x] 0. Route and brief (this file, design/brief.md, workflow/ copy) (14e5347)
 - [x] 1. Hook ladder (design/HOOK_LADDER.md)
-- [ ] 2. The loop, with no menus (segments 01, 02)   <- next
-- [ ] 2. The loop, with no menus (segments 01, 02)
-- [ ] 3. Game feel (segment 03)
+- [x] 2. The loop, with no menus (segments 01, 02) (proof run-1)
+- [ ] 3. Game feel (segment 03)   <- next
 - [ ] 4. Fun check (bot playtest + fun checks)
 - [ ] 5. Show the user
 - [ ] 6a. Layer 1: score and best (segment 14) + save + shop (rules 1, 9, 10)
@@ -50,7 +50,8 @@ Why: one-line arcade prompt; tower defense is named in the router's Type 2 list;
 - [ ] 8. Release check (bot playtest of several minutes, segment 17)
 
 ## Known problems
-- None yet. No human has played it.
+- The dirt path is one flat tone; a second tone would read better (seen in run-1).
+- The Dart tower's face is small at play size (seen in run-1).
 
 ## Waiting on
 - (none)
