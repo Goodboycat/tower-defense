@@ -28,7 +28,7 @@ TD.newGame = function (seed) {
     gold: TD.DATA.startGold, flames: TD.DATA.startFlames,
     attack: 0, attacksCleared: 0, kills: 0,
     towers: [], enemies: [], queue: [], parts: [], shots: [],
-    selected: 'dart', spawnT: 0, attackActive: false, breatherT: 0,
+    selected: 'dart', spawnT: 0, attackActive: false, breatherT: 0, leaks: 0,
     openingT: 0, deathT: 0, shake: 0, emberSquash: 0, hintShown: true,
     settings: { reduceMotion: false }, freezeT: 0, winBurst: 0,
     frame: 0, time: 0, won: false, lost: false,
@@ -92,6 +92,7 @@ TD.update = function (game, dt) {
     if (e.reached && !e.dead) {
       e.dead = true;
       game.flames--;
+      game.leaks++;
       game.emberSquash = 1;
       TD.addShake(game, 6);
       if (game.flames <= 0) {
@@ -105,7 +106,9 @@ TD.update = function (game, dt) {
   TD.updateParts(game, dt);
   if (game.state === 'playing' && TD.attackCleared(game)) {
     game.attackActive = false;
-    game.attacksCleared++;
+    // a lantern lights only for an attack survived with no leaks:
+    // leaking everything through is not surviving it
+    if (game.leaks === 0) game.attacksCleared++;
     TD.refreshUI(game);
     if (game.attack >= TD.DATA.attacks) {
       game.state = 'won'; game.won = true;

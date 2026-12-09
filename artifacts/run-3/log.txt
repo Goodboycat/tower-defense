@@ -1,0 +1,4 @@
+no-build bot: 104s, state=over kills=0 attacksCleared=2 flames=0
+random bot: 5s, scored=true kills=1 towers=2
+competent bot: 114s, state=between attacksCleared=4 kills=35 gold=133 flames=20 towers=4 firstKillAt=6.022s longestStall=6s frames=5264
+errors: 0

@@ -41,7 +41,9 @@ Why: one-line arcade prompt; tower defense is named in the router's Type 2 list;
 - [x] 1. Hook ladder (design/HOOK_LADDER.md)
 - [x] 2. The loop, with no menus (segments 01, 02) (proof run-1)
 - [x] 3. Game feel (segment 03) (proof run-2)
-- [ ] 4. Fun check (bot playtest + fun checks)   <- next
+- 2026-12-09 Step 4 fix: a leaked-through attack lit a lantern in the HUD row. Now a lantern lights only for an attack survived with no leaks (game.leaks, reset per attack). Verified: attack 1 with no towers (5 leaks) leaves attacksCleared at 0.
+- [x] 4. Fun check (bot playtest + fun checks) (proof run-3)
+- [ ] 5. Show the user   <- next
 - [ ] 4. Fun check (bot playtest + fun checks)
 - [ ] 5. Show the user
 - [ ] 6a. Layer 1: score and best (segment 14) + save + shop (rules 1, 9, 10)

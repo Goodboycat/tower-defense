@@ -14,6 +14,7 @@ TD.placeForAttack = function (n) {
 TD.startAttack = function (game, n) {
   game.attack = n;
   game.place = TD.placeForAttack(n);
+  game.leaks = 0;
   var counts = TD.DATA.waves[n - 1];
   var types = TD.typesForAttack(n);
   var q = [];
