@@ -30,7 +30,6 @@ TD.boot = function () {
   });
   document.getElementById('sign').addEventListener('click', function () {
     TD.startAttackNow(game);
-    if (game.hintShown) { game.hintShown = false; game.ui.hint.classList.add('hidden'); }
   });
   document.getElementById('btn-resume').addEventListener('click', function () { TD.hideOverlays(game); });
   document.getElementById('btn-restart-pause').addEventListener('click', function () { TD.hideOverlays(game); TD.restart(game); });

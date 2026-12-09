@@ -52,6 +52,9 @@ TD.startAttackNow = function (game) {
     game.state = 'opening';
     game.openingT = game.hintShown ? TD.DATA.openingSecs : 0.8;
     TD.hideOverlays(game);
+    // the sign hint goes away the moment play starts, by sign tap
+    // or by keyboard, never lingering over the game
+    if (game.hintShown) { game.hintShown = false; game.ui.hint.classList.add('hidden'); }
   } else if (game.state === 'between') {
     TD.startAttack(game, game.attack + 1);
     game.state = 'playing';
