@@ -1,0 +1,57 @@
+# Game rules
+
+Game development only. One rule per line; a chat corrected about a game fixes the line in the same commit.
+The builder prompt (`tools/build-brain.mjs`) is written from these and keeps the numbers 1 to 20. Other files cite a rule by number or tag.
+
+## game rules
+
+1. **Reward.** A high score alone is forbidden. The player keeps what a run earns (currency, levels, unlocks), saved on the device, and every run ends showing how near the next unlock is.
+2. **UI material.** Every panel, button, bar and number is made of the hero's own material and moves like it (paper unrolls, a flame flickers, a seal stamps). A plain rounded rectangle with text is a fault.
+3. **Birth.** The menu is the first scene of the game: the hero alive in its world, the start control part of that scene.
+4. **Opening.** A cinematic of 1 to 3 seconds, fitted to the genre and the hero's wish, runs into play with no cut, no fade and no loss of control. From the second run it is shorter or skippable.
+5. **Pace.** Every 10 to 15 seconds something changes that is not an obstacle (a speed step, a place, a reward event), announced by an animation under one second.
+6. **Death.** Failing plays the hero's death animation (0.6 to 1.2 s: hit, reaction, fall or burst); only then the end screen arrives, itself animated.
+7. **Art.** Never flat circles and rectangles. Cartoon: exaggerated proportions, a dark outline of 3 to 5 px, two or three tones per shape, squash and stretch, faces where a thing can have one, layered backgrounds.
+8. **Motion.** Hero, enemies, pickups, obstacles and every UI element appear, idle, move, react and die in animation. Nothing pops in, stands frozen or vanishes.
+9. **Save.** The game never starts over. Currency, things owned, levels, stage and settings are written at every change and read at the start; closing mid-run loses that run at most.
+10. **Spend.** Currency buys at least three kinds of thing (skins, powers, stats raised one by one) at growing prices, and never runs out of things to buy. What changes play and what changes looks sit in separate shop windows.
+11. **Curiosity.** Difficulty wakes curiosity, which lasts 8 to 12 seconds: so every 8 to 12 seconds a new obstacle arrives. Obstacles come in sets of five, drawn blind, added one by one until five fly together, then discarded for the run. Plan the play time first, write the obstacles as a table, and announce a new thing by itself and a sound, never by words over the play.
+12. **Settings.** A window opened from the first scene, in the hero's material: sound, music, erase saved data. Erasing is confirmed twice inside the game (a second press within 3 seconds, or a hold), never by a browser dialog, and clears every key the game wrote. Settings are saved.
+13. **Icons.** In the first scene and over play, every control and readout is an icon in the hero's material, 44 px or more, 12 px or more beside its number. Every other screen has words, the icon beside the word.
+14. **Artefact.** Each set of progress reached for the first time gives an artefact: kept for ever, never bought, in a window of its own, changing how the game is played rather than raising a number. One per set, five or more, planned as a table, worn by choice.
+15. **Built, not said.** What the owner asks for is built into play, not written on the screen. The plan's terms (set, phase, wave, tier, step counts) stay in the files.
+16. **Surprise.** An artefact, a new place, a turn of the world arrives unannounced: no empty slot, no greyed row, no counter, no "coming". Rule 1's "how near" covers only what the shop sells.
+17. **Places.** Progress carries the player through places (biomes): each changes the background, the land and the structures, entered in play with no cut. What the player meets belongs to its place: every place has its own obstacles and encounters, planned as a table of place, look and obstacles, and none crosses into another place.
+18. **New pattern.** A new challenge never repeats the pattern of an old one: it moves, is timed and is answered differently from every challenge before it, since a pattern met for the first time is what excites. Give the obstacle table a pattern column (motion, timing, the answer asked) and let no two rows share one; a faster, larger or recoloured copy is not new.
+19. **Wow.** Mixed obstacles keep the challenge; a wow moment gives the relief. When the player passes something hard and a new beginning opens (a set survived, a boss beaten, a new place entered), the game congratulates through amazement, not words: a cinematic view (the camera pulls back or sweeps over the new land, the hero small in it, nothing to dodge) with a music cue of its own that lasts exactly as long as the view, then 2 to 4 seconds of near silence (wind, steps, no music) before the next music starts: that silence is the sense of adventure. Play runs on with no cut; the hero cannot die during it.
+20. **Music of a place.** Every place or biome has its own background music: its own theme, key, tempo and instruments, planned as a music column in the places table. It starts after the silence of rule 19 and is never the old theme recoloured.
+
+## files
+- A game is many small files, one job each (input, hero, obstacles, shop, save, sound, UI): none above 300 lines or 10 kB. Split a file before it grows past that; a reader opens only the file its change touches.
+
+## tutorial
+- A tutorial guides the doing and never stops the game: no pause, no modal, no instruction page. A hint is six words or an icon beside the thing, gone once used.
+
+## animation
+- Every animation is timed and smooth: lengths in elapsed time, beats at chosen moments, eased and blended, no pops (`library/anim3d/PROMPT.md`).
+
+## art
+- The logo, the banner and every other picture of a game are made with procedural art: code draws on a canvas in the game's palette, shapes and hero, and a screenshot makes the PNG. No image model, no stock picture.
+- A built game carries `art/art.js`, `art/icon.html` (512x512) and `art/banner.html` (1280x720); `tools/art-shot.mjs` writes the PNGs and fails on a flat or wrongly sized canvas.
+
+## sound
+- No electric guitar, in any song, effect or built game; a rock part goes to low strings, brass, organ or piano. The electric bass stays.
+- No 8-bit sound: no bare square, pulse, triangle or saw wave, no bleep, no chiptune. Use recorded instruments (`library/music/INSTRUMENTS.md`) or layered, filtered synthesis that reads as a real instrument.
+- A sound the listening model calls retro, 8-bit, arcade or chiptune is `rough`, not `heard`.
+- A real sound is a file, not code: the builder describes each sound and the server finds or makes the file (`notes/real-sfx.md`).
+- Music is written for real instruments as a band or orchestra plays it: parts, phrasing, dynamics. Find the recorded tone first; make one only when no free recording exists.
+
+## content
+- No demons, devils, hell or the like, in names, story, art or text, even when the user asks: build the game, rename the thing (Corrupted King, Dark King, shadow creatures, ruined kingdom).
+- The item of rule 14 is an artefact, never a relic; the word stays out of names, text, code and these files.
+
+## menus
+Sent to the builder only for requests about menus, shops or store pages (`build-brain.mjs` reads this tag).
+- A screen has a control or a result, not a paragraph.
+- One strong line and one button. No second sentence that explains the first.
+
