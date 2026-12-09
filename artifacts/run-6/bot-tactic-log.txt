@@ -1,0 +1,2 @@
+dart-only: 263s, state=over attack=8 attacksCleared=4 kills=110 flames=0 towers=10
+errors: 0

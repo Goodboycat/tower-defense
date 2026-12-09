@@ -35,8 +35,8 @@ ended with 2 flames left, so the end is now genuinely hard).
 | 4 | 9 scuttlers, 3 bulwarks | most bulwarks in Moss Garden | peak |
 | 5 | 10 scuttlers, 3 bulwarks | dip: same bulwarks, +1 scuttler; place changes to Ember Hollow (new types land in layer 3) | dip |
 | 6 | 11 scuttlers, 4 bulwarks | bulwarks return | rising |
-| 7 | 13 scuttlers, 5 bulwarks | combination at its widest | rising |
-| 8 | 15 scuttlers, 7 bulwarks | final peak, most pests | peak |
+| 7 | 12 skitters, 3 mounds | combination at its widest | rising |
+| 8 | 14 skitters, 6 mounds | final peak, most pests | peak |
 
 Harder by combination and timing (bulwarks mixed in, spawn gap
 0.9 s), not only by speed and count. Pests get tougher with the

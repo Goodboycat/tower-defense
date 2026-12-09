@@ -25,16 +25,16 @@ async function clickCell(c, r) {
 }
 async function diag() { return await p.evaluate(() => TD.diag); }
 const buildList = [
-  ['dart', 5, 0], ['cannon', 5, 2], ['frost', 4, 3],
-  ['dart', 7, 0], ['dart', 3, 5], ['cannon', 7, 5],
-  ['frost', 8, 0], ['dart', 1, 5], ['cannon', 3, 2],
-  ['frost', 10, 5], ['dart', 8, 3], ['dart', 5, 5],
+  ['dart', 5, 0], ['cannon', 6, 2], ['dart', 7, 0],
+  ['dart', 4, 3], ['cannon', 7, 5], ['frost', 3, 5],
+  ['dart', 8, 0], ['dart', 1, 5], ['frost', 10, 5],
+  ['cannon', 3, 2], ['dart', 8, 3], ['dart', 5, 5],
 ];
 let bi = 0;
 async function buildNext(d) {
   while (bi < buildList.length) {
     const [t, c, r] = buildList[bi++];
-    const cost = { dart: 50, cannon: 100, frost: 75 }[t];
+    const cost = { dart: 60, cannon: 100, frost: 75 }[t];
     if (d.gold < cost) { bi--; return; }
     await p.click('#tower-' + t);
     await clickCell(c, r);

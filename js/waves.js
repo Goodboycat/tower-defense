@@ -4,7 +4,7 @@
 var TD = window.TD || (window.TD = {});
 
 TD.typesForAttack = function (n) {
-  return ['scuttler', 'bulwark'];
+  return n <= 4 ? ['scuttler', 'bulwark'] : ['skitter', 'mound'];
 };
 
 TD.placeForAttack = function (n) {
@@ -12,8 +12,18 @@ TD.placeForAttack = function (n) {
 };
 
 TD.startAttack = function (game, n) {
+  var newPlace = TD.placeForAttack(n);
+  // the wow on entering a place (segment 06): the garden shifts
+  // palette and embers burst from the lantern, in play, no cut.
+  // Nothing can hurt the player yet: this runs between attacks.
+  if (game.place !== undefined && newPlace !== game.place) {
+    game.placeWow = 1;
+    for (var w = 0; w < 20; w++) {
+      game.parts.push({ kind: 'pop', x: Math.random() * 576, y: Math.random() * 384, t: 0, dur: 0.9 });
+    }
+  }
+  game.place = newPlace;
   game.attack = n;
-  game.place = TD.placeForAttack(n);
   game.leaks = 0;
   var counts = TD.DATA.waves[n - 1];
   var types = TD.typesForAttack(n);

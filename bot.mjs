@@ -77,7 +77,7 @@ async function diag(p) { return await p.evaluate(() => TD.diag); }
 {
   const p = await newPage();
   const buildList = [
-    ['dart', 5, 0], ['cannon', 5, 2], ['frost', 4, 3],
+    ['dart', 5, 0], ['cannon', 6, 2], ['frost', 4, 3],
     ['dart', 7, 0], ['dart', 3, 5], ['cannon', 7, 5],
     ['frost', 8, 0], ['dart', 1, 5],
   ];
@@ -85,7 +85,7 @@ async function diag(p) { return await p.evaluate(() => TD.diag); }
   async function buildNext(d) {
     while (bi < buildList.length) {
       const [t, c, r] = buildList[bi++];
-      const cost = { dart: 50, cannon: 100, frost: 75 }[t];
+      const cost = { dart: 60, cannon: 100, frost: 75 }[t];
       if (d.gold < cost) { bi--; return; }
       await p.click('#tower-' + t);
       await clickCell(p, c, r);

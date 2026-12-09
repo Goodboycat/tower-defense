@@ -15,16 +15,17 @@ TD.render = function (game, ctx) {
   if (game.shake > 0) {
     ctx.translate((Math.random() - 0.5) * game.shake, (Math.random() - 0.5) * game.shake);
   }
-  // layered background: dark garden, lighter patches, flowers, stones
-  ctx.fillStyle = TD.PAL.grassDk; ctx.fillRect(-20, -20, W + 40, H + 40);
+  // layered background: this place's ground, patches, flowers, stones
+  var PL = TD.PLACES[game.place || 1];
+  ctx.fillStyle = PL.ground; ctx.fillRect(-20, -20, W + 40, H + 40);
   game.decor.forEach(function (d) {
-    if (d.k === 0) { ctx.fillStyle = TD.PAL.grass; ctx.beginPath(); ctx.arc(d.x, d.y, 14, 0, 7); ctx.fill(); }
+    if (d.k === 0) { ctx.fillStyle = PL.patch; ctx.beginPath(); ctx.arc(d.x, d.y, 14, 0, 7); ctx.fill(); }
     else if (d.k === 1) {
-      ctx.fillStyle = '#e07b9b';
+      ctx.fillStyle = PL.flower;
       ctx.beginPath(); ctx.arc(d.x, d.y, 3, 0, 7); ctx.fill();
       ctx.beginPath(); ctx.arc(d.x + 6, d.y + 4, 3, 0, 7); ctx.fill();
     } else {
-      ctx.fillStyle = '#5d6d5a';
+      ctx.fillStyle = PL.stone;
       ctx.beginPath(); ctx.arc(d.x, d.y, 5, 0, 7); ctx.fill();
     }
   });
@@ -36,7 +37,7 @@ TD.render = function (game, ctx) {
     if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   });
   ctx.stroke();
-  ctx.strokeStyle = TD.PAL.dirt; ctx.lineWidth = 46;
+  ctx.strokeStyle = PL.dirt; ctx.lineWidth = 46;
   ctx.beginPath();
   TD.DATA.path.forEach(function (p, i) {
     var x = (p[0] + 0.5) * TD.DATA.cell, y = (p[1] + 0.5) * TD.DATA.cell;
@@ -44,9 +45,14 @@ TD.render = function (game, ctx) {
   });
   ctx.stroke();
   // second dirt tone: speckles along the path
-  ctx.fillStyle = '#54371f';
+  ctx.fillStyle = PL.speckle;
   game.speckles.forEach(function (s) {
     ctx.beginPath(); ctx.arc(s.x, s.y, 3, 0, 7); ctx.fill();
+  });
+  // this place's obstacles (segment 06): they block building
+  (TD.DATA.obstacles[game.place || 1] || []).forEach(function (o) {
+    TD.drawObstacle(ctx, TD.DATA.obstacleKind[game.place || 1],
+      (o[0] + 0.5) * TD.DATA.cell, (o[1] + 0.5) * TD.DATA.cell, 48, game.time);
   });
   // grid hint on buildable cells, faint
   ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1;
@@ -71,7 +77,7 @@ TD.render = function (game, ctx) {
     if (e.dead) return;
     var hurt = game.time < e.hurtUntil;
     var sq = game.settings.reduceMotion ? 1 : 1 + Math.sin(e.t * 10) * 0.06 - (e.squash > 0 ? e.squash * 0.15 : 0);
-    TD.drawEnemy(ctx, e.type, e.x, e.y, 46, e.t, 1 / sq, sq);
+    TD.drawEnemy(ctx, e.type, e.x, e.y, 46, e.t, 1 / sq, sq, e.dx, e.dy);
     if (hurt && !game.settings.reduceMotion) {
       ctx.globalAlpha = 0.5; ctx.fillStyle = '#fff';
       ctx.beginPath(); ctx.arc(e.x, e.y, 18, 0, 7); ctx.fill();
@@ -103,6 +109,14 @@ TD.render = function (game, ctx) {
     ctx.globalAlpha = game.winBurst;
     ctx.strokeStyle = '#ffe9a3'; ctx.lineWidth = 5;
     ctx.beginPath(); ctx.arc(11.5 * TD.DATA.cell, 6.5 * TD.DATA.cell, (1 - game.winBurst) * 220 + 20, 0, 7); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+  // place wow (segment 06): a gold ring from the lantern as the
+  // garden shifts to the new place
+  if (game.placeWow > 0) {
+    ctx.globalAlpha = game.placeWow;
+    ctx.strokeStyle = '#ffb347'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(11.5 * TD.DATA.cell, 6.5 * TD.DATA.cell, (1 - game.placeWow) * 300 + 20, 0, 7); ctx.stroke();
     ctx.globalAlpha = 1;
   }
   ctx.restore();

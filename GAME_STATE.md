@@ -19,7 +19,10 @@ Why: one-line arcade prompt; tower defense is named in the router's Type 2 list;
 - 2026-12-09 Rule 15 (built, not said): the plan word "wave" never appears on screen. Wave progress is shown as lit lantern icons that join the row as attacks are survived — no empty slots, no total, no counts, no words.
 
 ## Guesses the user has not confirmed
-- Tower costs: Dart 50, Cannon 100, Frost 75 (guessed, from the genre's best-known games).
+- Tower costs: Dart 60, Cannon 100, Frost 75 (guessed, from the genre's best-known games). Starting gold 160, so the opening still buys Dart + Cannon exactly.
+- Bulwark hp 120 -> 150, mound hp 260 -> 300 in layer 3, for the same reason: one tactic must not beat both written pairs. Then the mixed competent bot failed at attack 6 (mounds at 675 hp soaked everything, 5 towers, 40 kills), so the mix's tools were buffed instead of the Dart: Cannon damage 30 -> 36, Frost slow 1.5 s -> 2.0 s, mound hp 300 -> 240 — and it still failed at attack 6 with 42 kills. The Dart nerf had broken the early game (bulwark kill time up 50%), so Dart went back to 12 damage and bulwark back to 120 hp, and the punishment moved to the Hollow pair instead: skitter hp 45 -> 60, speed 2.1 -> 2.3, so the fast pack is what a Dart-only build cannot hold. That got the competent bot to attack 7 with 9 towers and 76 kills, still failing; attacks 7-8 were then trimmed to [12,4] and [14,6] (fewer pests, fewer splits). The Dart-only bot then won attack 8 with 9 flames while the competent bot still failed at 7 — the bot's own build order was the problem (Frost third, before a second Dart). With the order fixed to economy first (dart, cannon, dart, dart, cannon, frost...), the competent bot reached attack 8 with all 12 towers and 108 kills. The mix's tools were then buffed so the mix beats the single tactic: Cannon splash 0.9 -> 1.2 cells, Frost slow 0.6 -> 0.5 — and the competent bot WON attack 8 with 3 flames left, but the Dart-only bot won too, with 12 flames. So the Dart was priced up (50 -> 60, starting gold 150 -> 160 so the opening still buys Dart + Cannon) and the skitter toughened (hp 60 -> 70): the Dart-only bot then failed at attack 8, but the competent bot fell back to failing at attack 7. Attack 7 was trimmed by one mound, [12,4] -> [12,3], and the mix's tools buffed once more (Cannon splash 1.2 -> 1.4, Frost slow 0.5 -> 0.45): final result, competent bot WON attack 8 with 9 flames, Dart-only bot FAILED at attack 8. One tactic loses; the mix wins.
+- 2026-12-09 Layer 3 bug: `spawnGap` was lost from js/data.js when the obstacles table was added, so after the first pest spawned `game.spawnT` became NaN and no more pests ever spawned (a bot sat in attack 1 for 422 s with 1 kill). Restored (0.9 s); queue drains verified.
+- 2026-12-09 Layer 3: two places with own palettes, obstacles and enemy types (design/places.md, design/enemies.md). Moss Garden attacks 1-4 (scuttler, bulwark; mushroom rings); Ember Hollow attacks 5-8 (skitter, mound; ember cracks). Mound splits into 2 skitters, never scuttlers. Place change at attack 5 is a palette shift + ember burst + gold ring, in play, no cut.
 - 8 attacks, 20 lantern-flames (lives), 150 starting gold (guessed).
 - Frost slows to 60% speed for 1.5 s; Cannon splash 0.9 cells (guessed).
 - Shop: tower stat upgrades, tower skins, keep upgrades (starting gold, +1 max flame) at growing prices (guessed).
@@ -48,14 +51,15 @@ Why: one-line arcade prompt; tower defense is named in the router's Type 2 list;
 - [x] 6a. Layer 1: score and best (segment 14) + save + shop (rules 1, 9, 10) (proof run-4)
 - 2026-12-09 Layer 2: first-minute script and curve in design/difficulty.md. Teaching order: build hint first (pulsing ring + six words, in the world), sign hint after the first tower; save.taught skips both for returning players. Quiet help: after two fails at the same attack its pests are 10% weaker, no label. Curve raised after measurement: hp scale 0.18 -> 0.25, attacks 7-8 grown to [13,5] and [15,7] (competent bot won the 0.18 curve with 19 flames; the 0.25 re-run won with 2).
 - [x] 6b. Layer 2: difficulty curve (segment 15, design/difficulty.md) (proof run-5)
-- [ ] 6c. Layer 3: variety by place (segments 05, 06)   <- next
+- [x] 6c. Layer 3: variety by place (segments 05, 06) (proof run-6)
+- [ ] 7. Raise to the bar (Small: nothing beyond layers 0-3 + the rules)   <- next
 - [ ] 6c. Layer 3: variety by place (segments 05, 06)
 - [ ] 7. Raise to the bar (Small: nothing beyond layers 0-3 + the rules)
 - [ ] 8. Release check (bot playtest of several minutes, segment 17)
 
 ## Known problems
 - The Dart tower's face is small at play size (seen in run-1).
-- Late attacks can stall: the competent bot had a 38 s stretch with no kill at hp scale 0.25 (high-hp bulwarks being chipped). The bot only builds between attacks; a player can build mid-attack. Re-check at the release check.
+- Late-attack stalls are shorter now: the longest no-progress stall in the final layer-3 runs was 13 s (competent) and 8 s (winning run), down from 38 s in run-5. Still worth watching at the release check.
 
 ## Waiting on
 - (none)

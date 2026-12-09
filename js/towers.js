@@ -19,6 +19,11 @@ TD.canBuild = function (game, c, r) {
   if (c < 0 || r < 0 || c >= TD.DATA.cols || r >= TD.DATA.rows) return false;
   if (TD.isPathCell(c, r)) return false;
   if (c === 11 && r === 6) return false; // the lantern's cell
+  // this place's obstacles block building (segment 06)
+  var obs = TD.DATA.obstacles[game.place || 1] || [];
+  for (var o = 0; o < obs.length; o++) {
+    if (obs[o][0] === c && obs[o][1] === r) return false;
+  }
   for (var i = 0; i < game.towers.length; i++) {
     if (game.towers[i].c === c && game.towers[i].r === r) return false;
   }

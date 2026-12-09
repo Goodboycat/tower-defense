@@ -1,0 +1,6 @@
+place 1: mushroom cell buildable=false (want false), crack cell=true (want true)
+place 2: crack cell buildable=false (want false), mushroom cell=true (want true)
+mound split spawns: skitter,skitter (want skitter,skitter)
+attack 5: place=2 wow=1 types=skitter,mound
+frame rate with 22 pests: 60.0 fps (want >= 50)
+errors: 0

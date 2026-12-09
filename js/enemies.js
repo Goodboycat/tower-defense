@@ -50,11 +50,12 @@ TD.hurtEnemy = function (game, e, dmg, now, kb) {
     TD.writeSave(game.save);
     game.kills++;
     game.parts.push({ kind: 'pop', x: e.x, y: e.y, t: 0, dur: 0.4 });
-    // Mound splits into two scuttlers where it dies (layer 3).
+    // Mound splits into two skitters where it dies (layer 3).
+    // Same place: a Hollow pest never spawns a Garden pest.
     if (e.type === 'mound' && !e.splitDone) {
       e.splitDone = true;
       for (var i = 0; i < 2; i++) {
-        var s = TD.spawnEnemy(game, 'scuttler', game.attack);
+        var s = TD.spawnEnemy(game, 'skitter', game.attack);
         s.x = e.x + (i ? 10 : -10); s.y = e.y; s.wi = e.wi;
         game.enemies.push(s);
       }

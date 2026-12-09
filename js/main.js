@@ -26,7 +26,7 @@ TD.newGame = function (seed) {
   return {
     seed: seed || 1234, rng: rng, decor: decor, speckles: speckles,
     save: save,
-    state: 'title', paused: false,
+    state: 'title', paused: false, place: 1, placeWow: 0,
     gold: TD.DATA.startGold + save.keep.startGold * 25,
     flames: TD.DATA.startFlames + save.keep.maxFlame,
     attack: 0, attacksCleared: 0, kills: 0,
@@ -100,6 +100,7 @@ TD.update = function (game, dt) {
   // picture stays, so the hit reads.
   if (game.freezeT > 0) { game.freezeT -= dt; return; }
   if (game.winBurst > 0) game.winBurst -= dt * 0.8;
+  if (game.placeWow > 0) game.placeWow -= dt * 0.5;
   if (game.emberSquash > 0) game.emberSquash -= dt * 3;
   if (game.state === 'opening') {
     game.openingT -= dt;
@@ -187,6 +188,21 @@ TD.setState = function (name) {
   else if (name === 'win') { g.attack = TD.DATA.attacks; g.attackActive = true; g.queue = []; g.enemies = []; g.state = 'playing'; }
   else if (name === 'settings-open') { TD.showSettings(g); }
   else if (name === 'shop-open') { TD.showShop(g); }
+  else if (name === 'place-1' || name === 'place-2') {
+    g.place = Number(name.slice(-1)); g.state = 'playing';
+  }
+  else if (name.indexOf('spawn-') === 0) {
+    // segment 05 step 9: spawn one type alone, or a written pair
+    var what = name.slice(6);
+    var list = what === 'pair-1' ? ['scuttler', 'bulwark'] :
+      what === 'pair-2' ? ['skitter', 'mound'] : [what];
+    g.state = 'playing'; g.attackActive = true;
+    list.forEach(function (type, i) {
+      var e = TD.spawnEnemy(g, type, g.attack || 1);
+      e.x = 0.5 * TD.DATA.cell - i * 60; e.y = 1.5 * TD.DATA.cell + i * 30;
+      g.enemies.push(e);
+    });
+  }
 };
 TD.pause = function (b) { TD.game.paused = !!b; };
 
