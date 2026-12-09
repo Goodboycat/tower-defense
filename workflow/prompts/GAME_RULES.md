@@ -39,6 +39,9 @@ The builder prompt (`tools/build-brain.mjs`) is written from these and keeps the
 ## tutorial
 - A tutorial guides the doing and never stops the game: no pause, no modal, no instruction page. A hint is six words or an icon beside the thing, gone once used.
 
+## proof
+- The bot playtest is the last thing, after all tasks, because it consumes too many credits. Never run it in the middle of the build.
+
 ## animation
 - Every animation is timed and smooth: timed means each key sits at a chosen second and the three shapes land on chosen beats; smooth means eased keys, no pop, no slide, and a clean blend in from and out to the base pose (`library/anim3d/PROMPT.md`).
 - A clip is done only when its strip was looked at. A contact sheet alone is not a pass.
@@ -60,6 +63,7 @@ The builder prompt (`tools/build-brain.mjs`) is written from these and keeps the
 - A sound the listening model calls retro, 8-bit, arcade or chiptune is `rough`, not `heard`.
 - A real sound is a file, not code: the builder describes each sound and the server finds or makes the file (`notes/real-sfx.md`).
 - Music is written for real instruments as a band or orchestra plays it: parts, phrasing, dynamics. Find the recorded tone first; make one only when no free recording exists.
+- Skip everything about sfx until the owner says so.
 
 ## content
 - No demons, devils, hell or the like, in names, story, art or text, even when the user asks: build the game, rename the thing (Corrupted King, Dark King, shadow creatures, ruined kingdom).
