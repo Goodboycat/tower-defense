@@ -7,7 +7,7 @@
 ## Inputs
 
 - The verbs, in the order a new player needs them.
-- Bot playtest numbers as they are now: steps to the first point, time to first failure, where runs end.
+- Your own runs' numbers as they are now: steps to the first point, time to first failure, where runs end.
 - Who the game is for. Default: someone who has never seen it and will give it 30 seconds.
 
 ## Steps
@@ -49,4 +49,3 @@
 - Claude-Code-Game-Studios: difficulty-curve and player-journey templates (headings read).
 
 The timings in step 1 and the three-bot comparison are this project's own starting guesses.
-
