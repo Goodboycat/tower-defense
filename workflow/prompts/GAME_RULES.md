@@ -74,7 +74,3 @@ Sent to the builder only for requests about menus, shops or store pages (`build-
 - A screen has a control or a result, not a paragraph.
 - One strong line and one button. No second sentence that explains the first.
 
-## writing
-- Write concisely: no redundant word, no redundant sentence.
-- Make sentences flow: each opening word follows from the sentence before, as speech does.
-- State the rule in one sentence; leave out the story and the owner's repeated words.
