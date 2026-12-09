@@ -73,4 +73,3 @@ The builder prompt (`tools/build-brain.mjs`) is written from these and keeps the
 Sent to the builder only for requests about menus, shops or store pages (`build-brain.mjs` reads this tag).
 - A screen has a control or a result, not a paragraph.
 - One strong line and one button. No second sentence that explains the first.
-
