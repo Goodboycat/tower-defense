@@ -36,6 +36,7 @@ The builder prompt (`tools/build-brain.mjs`) is written from these and keeps the
 
 ## animation
 - Every animation is timed and smooth: lengths in elapsed time, beats at chosen moments, eased and blended, no pops (`library/anim3d/PROMPT.md`).
+- Animation frames are procedural art too: code draws each frame, then a screenshot is taken and the frames are extracted as PNGs.
 
 ## art
 - The logo, the banner and every other picture of a game are made with procedural art: code draws on a canvas in the game's palette, shapes and hero, and a screenshot makes the PNG. No image model, no stock picture.
