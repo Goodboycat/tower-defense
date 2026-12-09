@@ -46,13 +46,16 @@ Why: one-line arcade prompt; tower defense is named in the router's Type 2 list;
 - [x] 4. Fun check (bot playtest + fun checks) (proof run-3)
 - [ ] 5. Show the user
 - [x] 6a. Layer 1: score and best (segment 14) + save + shop (rules 1, 9, 10) (proof run-4)
-- [ ] 6b. Layer 2: difficulty curve (segment 15)   <- next
+- 2026-12-09 Layer 2: first-minute script and curve in design/difficulty.md. Teaching order: build hint first (pulsing ring + six words, in the world), sign hint after the first tower; save.taught skips both for returning players. Quiet help: after two fails at the same attack its pests are 10% weaker, no label. Curve raised after measurement: hp scale 0.18 -> 0.25, attacks 7-8 grown to [13,5] and [15,7] (competent bot won the 0.18 curve with 19 flames; the 0.25 re-run won with 2).
+- [x] 6b. Layer 2: difficulty curve (segment 15, design/difficulty.md) (proof run-5)
+- [ ] 6c. Layer 3: variety by place (segments 05, 06)   <- next
 - [ ] 6c. Layer 3: variety by place (segments 05, 06)
 - [ ] 7. Raise to the bar (Small: nothing beyond layers 0-3 + the rules)
 - [ ] 8. Release check (bot playtest of several minutes, segment 17)
 
 ## Known problems
 - The Dart tower's face is small at play size (seen in run-1).
+- Late attacks can stall: the competent bot had a 38 s stretch with no kill at hp scale 0.25 (high-hp bulwarks being chipped). The bot only builds between attacks; a player can build mid-attack. Re-check at the release check.
 
 ## Waiting on
 - (none)

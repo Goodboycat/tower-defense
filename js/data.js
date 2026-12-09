@@ -20,11 +20,12 @@ TD.DATA = {
     skitter:  { hp: 45,  speed: 2.1, gold: 9,  place: 2 },
     mound:    { hp: 260, speed: 0.6, gold: 22, place: 2 },
   },
-  hpScale: 0.18, // per attack, on top of attack 1.
+  hpScale: 0.25, // per attack, on top of attack 1 (raised from 0.18:
+  // the competent bot won the 0.18 curve with 19 of 20 flames left)
   // attack: [scuttlers, bulwarks] — harder by combination, not just count.
   waves: [
     [5, 0], [7, 1], [8, 2], [9, 3],
-    [10, 3], [11, 4], [12, 5], [14, 6],
+    [10, 3], [11, 4], [13, 5], [15, 7],
   ],
   spawnGap: 0.9, // seconds between pests in one attack.
   breather: 4,   // seconds between attacks; tap the sign to start now.

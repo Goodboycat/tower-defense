@@ -1,0 +1,4 @@
+no-build: 104s, state=over attack=3 kills=0 flames=0
+random: 335s, state=over attack=8 attacksCleared=4 kills=79 flames=0 towers=2
+competent: 224s, state=won attack=8 attacksCleared=7 kills=99 gold=211 flames=19 towers=10 firstKillAt=10.035s longestStall=0s frames=13681
+errors: 0

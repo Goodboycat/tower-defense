@@ -68,6 +68,14 @@ TD.endRun = function (game) {
     game.save.best.score = score;
     game.save.best.attacks = game.attacksCleared;
   }
+  // Quiet help (segment 15 step 9): track repeated failures at one
+  // attack so its pests ease off; a win clears the streak.
+  if (game.won) {
+    game.save.failStreak.attack = 0; game.save.failStreak.n = 0;
+  } else {
+    var fs = game.save.failStreak;
+    if (fs.attack === game.attack) fs.n++; else { fs.attack = game.attack; fs.n = 1; }
+  }
   TD.writeSave(game.save);
   var next = TD.nextUnlock(game.save);
   var near = !next ? 'Everything is bought' :
@@ -136,6 +144,12 @@ TD.update = function (game, dt) {
     // a lantern lights only for an attack survived with no leaks:
     // leaking everything through is not surviving it
     if (game.leaks === 0) game.attacksCleared++;
+    // clearing the attack that kept beating the player clears the
+    // quiet-help streak too
+    if (game.save.failStreak.attack === game.attack) {
+      game.save.failStreak.attack = 0; game.save.failStreak.n = 0;
+      TD.writeSave(game.save);
+    }
     TD.refreshUI(game);
     if (game.attack >= TD.DATA.attacks) {
       game.state = 'won'; game.won = true;
@@ -183,6 +197,11 @@ TD.boot = function () {
   TD.game = game;
   TD.buildUI(game);
   TD.refreshUI(game);
+  // teaching order (segment 15 step 2): the build hint shows first
+  // and the sign hint stays hidden until the first tower is built.
+  // A returning player (save.taught) sees neither.
+  game.ui.hint.classList.add('hidden');
+  if (game.save.taught) game.hintShown = false;
   // input: tap a tower, tap a cell to build (segment 02)
   canvas.addEventListener('click', function (ev) {
     var box = canvas.getBoundingClientRect();
@@ -190,7 +209,12 @@ TD.boot = function () {
     var y = (ev.clientY - box.top) * canvas.height / box.height;
     if (game.state !== 'playing' && game.state !== 'between' && game.state !== 'title') return;
     var cell = TD.cellAt(x, y);
-    if (TD.buildTower(game, game.selected, cell.c, cell.r)) TD.refreshUI(game);
+    if (TD.buildTower(game, game.selected, cell.c, cell.r)) {
+      TD.refreshUI(game);
+      // the build hint goes away the moment it is used; the sign
+      // hint then appears (segment 15 step 2)
+      if (game.hintShown) game.ui.hint.classList.remove('hidden');
+    }
   });
   document.getElementById('sign').addEventListener('click', function () {
     TD.startAttackNow(game);

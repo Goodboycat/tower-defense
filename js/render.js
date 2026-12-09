@@ -82,6 +82,21 @@ TD.render = function (game, ctx) {
       ctx.fillStyle = '#e74c3c'; ctx.fillRect(e.x - 13, e.y - 23, 26 * (e.hp / e.maxHp), 3);
     }
   });
+  // build hint (segment 15 step 2): a pulsing ring on a cell at the
+  // first bend and six words beside it, in the world, gone the moment
+  // the first tower is built. Only for a first-time player.
+  if (game.state === 'title' && game.towers.length === 0 && !game.save.taught) {
+    var bx = 5.5 * TD.DATA.cell, by = 0.5 * TD.DATA.cell;
+    var pulse = 20 + Math.sin(game.time * 4) * 4;
+    ctx.strokeStyle = TD.PAL.brass; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(bx, by, pulse, 0, 7); ctx.stroke();
+    ctx.font = 'bold 15px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.lineWidth = 4; ctx.strokeStyle = TD.PAL.outline;
+    ctx.strokeText('Tap a tower, then a square', bx, by + 52);
+    ctx.fillStyle = '#ffe9a3';
+    ctx.fillText('Tap a tower, then a square', bx, by + 52);
+  }
   TD.drawParts(game, ctx);
   // win burst: a gold ring swelling from the lantern (segment 03 step 8)
   if (game.winBurst > 0) {

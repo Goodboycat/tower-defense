@@ -13,6 +13,8 @@ TD.defaultSave = function () {
     skin: 'wood',
     keep: { startGold: 0, maxFlame: 0 },
     best: { score: 0, attacks: 0 },
+    taught: false, // first-time teaching shown once, never again
+    failStreak: { attack: 0, n: 0 }, // quiet help (segment 15 step 9)
     settings: { reduceMotion: false },
   };
 };

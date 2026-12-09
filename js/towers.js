@@ -35,6 +35,10 @@ TD.buildTower = function (game, type, c, r) {
     cool: 0, squash: 0,
   });
   game.shots.push({ kind: 'build', x: (c + 0.5) * TD.DATA.cell, y: (r + 0.5) * TD.DATA.cell, t: 0, dur: 0.3 });
+  if (!game.save.taught) { // first tower built: the teaching is done
+    game.save.taught = true;
+    TD.writeSave(game.save);
+  }
   return true;
 };
 

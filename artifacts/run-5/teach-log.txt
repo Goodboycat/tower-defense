@@ -1,0 +1,5 @@
+first visit: sign hint visible=false (want false)
+after build: sign hint visible=true taught=true (want true/true)
+returning: sign hint visible=false (want false)
+attack-1 scuttler hp after two fails at attack 1: 27 (want 27, 30 x 0.9)
+errors: 0

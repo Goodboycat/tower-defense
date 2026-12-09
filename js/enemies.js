@@ -6,6 +6,10 @@ var TD = window.TD || (window.TD = {});
 TD.spawnEnemy = function (game, type, attack) {
   var d = TD.DATA.enemies[type];
   var hp = Math.round(d.hp * (1 + TD.DATA.hpScale * (attack - 1)));
+  // Quiet help (segment 15 step 9): after failing the same attack
+  // twice, its pests are 10% weaker. No label, no punishment.
+  var fs = game.save.failStreak;
+  if (fs.n >= 2 && fs.attack === attack) hp = Math.round(hp * 0.9);
   var wp = TD.DATA.path.map(function (p) { return { x: (p[0] + 0.5) * TD.DATA.cell, y: (p[1] + 0.5) * TD.DATA.cell }; });
   return {
     type: type, x: wp[0].x - TD.DATA.cell, y: wp[0].y, wp: wp, wi: 1,
