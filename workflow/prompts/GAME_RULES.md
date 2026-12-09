@@ -3,10 +3,15 @@
 Game development only. One rule per line; a chat corrected about a game fixes the line in the same commit.
 The builder prompt (`tools/build-brain.mjs`) is written from these and keeps the numbers 1 to 22. Other files cite a rule by number or tag.
 
-## game rules
+## first
+
+- Make a master plan with deep thinking before acting: the loop, the places, the obstacles and the shop are thought through first, then built.
 
 1. **Repos.** Build the game from the repos in `game-workflows/REPOS.md`. The builder reads the repo each step names — the genre sheet before the brief, the effect catalogue before a new effect, the material spec before code, the HUD and menu critique before the release check — and follows what they say instead of guessing. A named repo is never skipped for not having been opened.
 2. **Licences.** Licence first: only CC0, public domain, MIT-like, or CC BY (credit kept in the index). No share-alike, no non-commercial, no 'may not be redistributed'. If the licence file was not read, the asset does not go in. Nothing ripped from a shipped game: animation data, sprites, sounds and effects taken out of a shipped game's files are the publisher's copyright; facts are free (move lists, frame counts). One index per folder (`index.json`, one entry per line). The server writes `CREDITS.md`, never the model, which invents credits. It lists only what the game's own files use; a game that uses nothing from anyone says so. The game does what the licence requires: credit where it asks for credit, its licence text where it asks for it, nothing it forbids. A thing whose licence the game cannot meet is not used.
+
+## general
+
 3. **Reward.** A high score alone is forbidden. The player keeps what a run earns (currency, levels, unlocks), saved on the device, and every run ends showing how near the next unlock is.
 4. **UI material.** Every panel, button, bar and number is made of the hero's own material and moves like it (paper unrolls, a flame flickers, a seal stamps). A plain rounded rectangle with text is a fault.
 5. **Birth.** The menu is the first scene of the game: the hero alive in its world, the start control part of that scene.
@@ -15,7 +20,7 @@ The builder prompt (`tools/build-brain.mjs`) is written from these and keeps the
 8. **Death.** Failing plays the hero's death animation (0.6 to 1.2 s: hit, reaction, fall or burst); only then the end screen arrives, itself animated.
 9. **Art.** Never flat circles and rectangles. Cartoon: exaggerated proportions, a dark outline of 3 to 5 px, two or three tones per shape, squash and stretch, faces where a thing can have one, layered backgrounds.
 10. **Motion.** Hero, enemies, pickups, obstacles and every UI element appear, idle, move, react and die in animation. Nothing pops in, stands frozen or vanishes.
-11. **Save.** The game never starts over. Currency, things owned, levels, stage and settings are written at every change and read at the start; closing mid-run loses that run at most.
+11. **Save.** The game never starts over. Currency, things owned, levels, stage and settings are written at every change and read at the start; closing mid-run loses that run at most. The save stays even when the user logs out: on the device at once, on the account when signed in.
 12. **Spend.** Currency buys at least three kinds of thing (skins, powers, stats raised one by one) at growing prices, and never runs out of things to buy. What changes play and what changes looks sit in separate shop windows.
 13. **Curiosity.** Difficulty wakes curiosity, which lasts 8 to 12 seconds: so every 8 to 12 seconds a new obstacle arrives. Obstacles come in sets of five, drawn blind, added one by one until five fly together, then discarded for the run. Plan the play time first, write the obstacles as a table, and announce a new thing by itself and a sound, never by words over the play.
 14. **Settings.** A window opened from the first scene, in the hero's material: sound, music, erase saved data. Erasing is confirmed twice inside the game (a second press within 3 seconds, or a hold), never by a browser dialog, and clears every key the game wrote. Settings are saved.
