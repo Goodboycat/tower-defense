@@ -39,15 +39,24 @@ TD.woodPanel = function (ctx, x, y, w, h) {
   });
 };
 
+// Skins (rule 10): what changes looks. One palette per skin.
+TD.SKINS = {
+  wood:  { base: '#7a5230', dk: '#5d3d22', lt: '#a06b3f' },
+  moss:  { base: '#4a6b3a', dk: '#33502a', lt: '#6b8f5a' },
+  ember: { base: '#3a2a1a', dk: '#241a12', lt: '#6b4a2f' },
+  brass: { base: '#c9a227', dk: '#8a6d1a', lt: '#e3c766' },
+};
+
 // A tower, drawn at centre (x, y) with size s and squash (sx, sy).
 // Faces where a thing can have one (rule 7).
-TD.drawTower = function (ctx, type, x, y, s, sx, sy) {
+TD.drawTower = function (ctx, type, x, y, s, sx, sy, skin) {
   ctx.save(); ctx.translate(x, y); ctx.scale(sx || 1, sy || 1);
   var u = s / 48;
+  var sk = TD.SKINS[skin || 'wood'] || TD.SKINS.wood;
   // wooden base
   TD.rrect(ctx, -14 * u, -6 * u, 28 * u, 20 * u, 6 * u);
-  ctx.fillStyle = TD.PAL.wood; ctx.fill(); outlinePath(ctx);
-  ctx.fillStyle = TD.PAL.woodLt;
+  ctx.fillStyle = sk.base; ctx.fill(); outlinePath(ctx);
+  ctx.fillStyle = sk.lt;
   ctx.fillRect(-14 * u, -6 * u, 28 * u, 5 * u);
   // face
   ctx.fillStyle = '#241a12';
@@ -172,8 +181,8 @@ TD.drawLantern = function (ctx, x, y, s, t, crumble) {
 };
 
 // Icon drawing for a tower button's small canvas.
-TD.drawTowerIcon = function (canvas, type) {
+TD.drawTowerIcon = function (canvas, type, skin) {
   var ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  TD.drawTower(ctx, type, canvas.width / 2, canvas.height / 2 + 4, 44, 1, 1);
+  TD.drawTower(ctx, type, canvas.width / 2, canvas.height / 2 + 4, 44, 1, 1, skin);
 };

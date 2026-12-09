@@ -29,4 +29,13 @@ TD.DATA = {
   spawnGap: 0.9, // seconds between pests in one attack.
   breather: 4,   // seconds between attacks; tap the sign to start now.
   openingSecs: 2, deathSecs: 0.8,
+  // Shop (rule 10): three kinds, growing prices, never runs out.
+  // Upgrades: level n costs base * 2^(n-1), +25% damage per level.
+  // Skins: one price each. Keep: starting gold +25, max flames +1.
+  shop: {
+    upgrades: { dart: { base: 60 }, cannon: { base: 90 }, frost: { base: 75 } },
+    skins: { moss: 80, ember: 120, brass: 160 },
+    keep: { startGold: { base: 30 }, maxFlame: { base: 50, cap: 30 } },
+  },
+  coinsPerKill: 'gold', // a kill pays its gold value in kept coins too
 };

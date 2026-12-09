@@ -5,6 +5,7 @@ var TD = window.TD || (window.TD = {});
 
 TD.newGame = function (seed) {
   var rng = TD.makeRng(seed || 1234);
+  var save = TD.loadSave();
   // seeded decor so the garden is stable frame to frame
   var decor = [];
   for (var i = 0; i < 40; i++) {
@@ -24,13 +25,15 @@ TD.newGame = function (seed) {
   }
   return {
     seed: seed || 1234, rng: rng, decor: decor, speckles: speckles,
+    save: save,
     state: 'title', paused: false,
-    gold: TD.DATA.startGold, flames: TD.DATA.startFlames,
+    gold: TD.DATA.startGold + save.keep.startGold * 25,
+    flames: TD.DATA.startFlames + save.keep.maxFlame,
     attack: 0, attacksCleared: 0, kills: 0,
     towers: [], enemies: [], queue: [], parts: [], shots: [],
     selected: 'dart', spawnT: 0, attackActive: false, breatherT: 0, leaks: 0,
     openingT: 0, deathT: 0, shake: 0, emberSquash: 0, hintShown: true,
-    settings: { reduceMotion: false }, freezeT: 0, winBurst: 0,
+    settings: save.settings, freezeT: 0, winBurst: 0,
     frame: 0, time: 0, won: false, lost: false,
   };
 };
@@ -56,6 +59,31 @@ TD.startAttackNow = function (game) {
   TD.refreshUI(game);
 };
 
+// Run end (rule 1): score, best, kept coins, and how near the next
+// unlock is. The save is written here and at every change (rule 9).
+TD.endRun = function (game) {
+  var score = game.kills * 10 + game.attacksCleared * 100 + (game.won ? 500 : 0);
+  game.score = score;
+  if (score > game.save.best.score) {
+    game.save.best.score = score;
+    game.save.best.attacks = game.attacksCleared;
+  }
+  TD.writeSave(game.save);
+  var next = TD.nextUnlock(game.save);
+  var near = !next ? 'Everything is bought' :
+    (next.cost - game.save.coins <= 0 ? 'You can buy ' + next.label + ' now' :
+      (next.cost - game.save.coins) + ' more coins to ' + next.label);
+  var p = game.won ? 'win' : 'fail';
+  function set(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+  set(p + '-score', score);
+  set(p + '-best', game.save.best.score);
+  set(p + '-coins', game.save.coins);
+  set(p + '-next', near);
+  set('fail-flames', game.flames);
+  set('fail-gold', game.gold);
+  set('win-gold', game.gold);
+};
+
 TD.update = function (game, dt) {
   game.frame++;
   game.time += dt;
@@ -77,8 +105,7 @@ TD.update = function (game, dt) {
     game.deathT -= dt;
     if (game.deathT <= 0) {
       game.state = 'over'; game.lost = true;
-      document.getElementById('fail-flames').textContent = game.flames;
-      document.getElementById('fail-gold').textContent = game.gold;
+      TD.endRun(game);
       TD.showOverlay(game, 'overlay-fail');
     }
     return;
@@ -118,7 +145,7 @@ TD.update = function (game, dt) {
         var a = w / 14 * Math.PI * 2;
         game.parts.push({ kind: 'pop', x: 11.5 * TD.DATA.cell + Math.cos(a) * 40, y: 6.5 * TD.DATA.cell + Math.sin(a) * 40, t: 0, dur: 0.8 });
       }
-      document.getElementById('win-gold').textContent = game.gold;
+      TD.endRun(game);
       TD.showOverlay(game, 'overlay-win');
     } else {
       game.state = 'between';
@@ -145,6 +172,7 @@ TD.setState = function (name) {
   else if (name === 'fail') { g.flames = 1; g.state = 'playing'; }
   else if (name === 'win') { g.attack = TD.DATA.attacks; g.attackActive = true; g.queue = []; g.enemies = []; g.state = 'playing'; }
   else if (name === 'settings-open') { TD.showSettings(g); }
+  else if (name === 'shop-open') { TD.showShop(g); }
 };
 TD.pause = function (b) { TD.game.paused = !!b; };
 
@@ -173,8 +201,25 @@ TD.boot = function () {
   document.getElementById('btn-close-settings').addEventListener('click', function () { TD.hideOverlays(game); });
   document.getElementById('btn-restart-fail').addEventListener('click', function () { TD.hideOverlays(game); TD.restart(game); });
   document.getElementById('btn-restart-win').addEventListener('click', function () { TD.hideOverlays(game); TD.restart(game); });
+  document.getElementById('opt-motion').checked = game.settings.reduceMotion;
   document.getElementById('opt-motion').addEventListener('change', function (ev) {
     game.settings.reduceMotion = ev.target.checked;
+    TD.writeSave(game.save);
+  });
+  document.getElementById('btn-close-shop').addEventListener('click', function () { TD.hideOverlays(game); });
+  // Erase saved data (rule 12): confirmed twice inside the game,
+  // a second press within 3 seconds, never a browser dialog.
+  var eraseBtn = document.getElementById('btn-erase');
+  var eraseArmed = 0;
+  eraseBtn.addEventListener('click', function () {
+    if (Date.now() - eraseArmed < 3000) {
+      TD.eraseSave();
+      location.reload();
+    } else {
+      eraseArmed = Date.now();
+      eraseBtn.textContent = 'Tap again to erase';
+      setTimeout(function () { eraseBtn.textContent = 'Erase saved data'; }, 3000);
+    }
   });
   // keyboard: 1/2/3 towers, Space start, Esc pause, R restart
   document.addEventListener('keydown', function (ev) {

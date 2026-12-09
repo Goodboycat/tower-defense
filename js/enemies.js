@@ -42,6 +42,8 @@ TD.hurtEnemy = function (game, e, dmg, now, kb) {
   if (e.hp <= 0 && !e.dead) {
     e.dead = true;
     game.gold += e.gold;
+    game.save.coins += e.gold; // kept coins, written at every change (rule 9)
+    TD.writeSave(game.save);
     game.kills++;
     game.parts.push({ kind: 'pop', x: e.x, y: e.y, t: 0, dur: 0.4 });
     // Mound splits into two scuttlers where it dies (layer 3).

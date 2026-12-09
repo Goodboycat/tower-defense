@@ -42,12 +42,11 @@ Why: one-line arcade prompt; tower defense is named in the router's Type 2 list;
 - [x] 2. The loop, with no menus (segments 01, 02) (proof run-1)
 - [x] 3. Game feel (segment 03) (proof run-2)
 - 2026-12-09 Step 4 fix: a leaked-through attack lit a lantern in the HUD row. Now a lantern lights only for an attack survived with no leaks (game.leaks, reset per attack). Verified: attack 1 with no towers (5 leaks) leaves attacksCleared at 0.
+- 2026-12-09 Layer 1: score is kills x 10 + attacks cleared x 100 + 500 for a win. Best saved. A kill pays its gold value in kept coins too (coins are the kept currency; gold is in-run only). Shop prices: upgrades base 60/90/75 coins, doubling per level, +25% damage per level, never runs out. Skins 80/120/160. Keep: +25 starting gold (30, growing), +1 max flame (50, growing, cap 30). Save in js/save.js, shop in js/shop.js, written at every change.
 - [x] 4. Fun check (bot playtest + fun checks) (proof run-3)
-- [ ] 5. Show the user   <- next
-- [ ] 4. Fun check (bot playtest + fun checks)
 - [ ] 5. Show the user
-- [ ] 6a. Layer 1: score and best (segment 14) + save + shop (rules 1, 9, 10)
-- [ ] 6b. Layer 2: difficulty curve (segment 15)
+- [x] 6a. Layer 1: score and best (segment 14) + save + shop (rules 1, 9, 10) (proof run-4)
+- [ ] 6b. Layer 2: difficulty curve (segment 15)   <- next
 - [ ] 6c. Layer 3: variety by place (segments 05, 06)
 - [ ] 7. Raise to the bar (Small: nothing beyond layers 0-3 + the rules)
 - [ ] 8. Release check (bot playtest of several minutes, segment 17)

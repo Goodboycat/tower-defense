@@ -62,6 +62,20 @@ function drawGearIcon(ctx, s) {
   ctx.fillStyle = '#241a12'; ctx.fill();
 }
 
+function drawBagIcon(ctx, s) {
+  ctx.clearRect(0, 0, s, s);
+  ctx.fillStyle = TD.PAL.brass;
+  ctx.beginPath();
+  ctx.moveTo(s * 0.28, s * 0.3);
+  ctx.quadraticCurveTo(s * 0.5, s * 0.14, s * 0.72, s * 0.3);
+  ctx.lineTo(s * 0.82, s * 0.78);
+  ctx.quadraticCurveTo(s * 0.5, s * 0.92, s * 0.18, s * 0.78);
+  ctx.closePath(); ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = TD.PAL.outline; ctx.stroke();
+  ctx.strokeStyle = TD.PAL.brassDk; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(s * 0.28, s * 0.32); ctx.lineTo(s * 0.72, s * 0.32); ctx.stroke();
+}
+
 TD.buildUI = function (game) {
   var hud = document.getElementById('hud');
   var bar = document.getElementById('tower-bar');
@@ -91,6 +105,8 @@ TD.buildUI = function (game) {
   }
   iconBtn(pause, 'Pause', function () { TD.togglePause(game); });
   iconBtn(gear, 'Settings', function () { TD.showSettings(game); });
+  var bag = iconCanvas(44); drawBagIcon(bag.getContext('2d'), 44);
+  iconBtn(bag, 'Shop', function () { TD.showShop(game); });
   // tower buttons: wood, icon canvas, cost number beside it
   bar.innerHTML = '';
   TD.DATA.towerOrder.forEach(function (type, i) {
@@ -134,10 +150,63 @@ TD.refreshUI = function (game) {
 };
 
 TD.showOverlay = function (game, id) {
-  ['overlay-pause', 'overlay-settings', 'overlay-fail', 'overlay-win'].forEach(function (x) {
+  ['overlay-pause', 'overlay-settings', 'overlay-fail', 'overlay-win', 'overlay-shop'].forEach(function (x) {
     document.getElementById(x).classList.add('hidden');
   });
   if (id) document.getElementById(id).classList.remove('hidden');
+};
+
+// Shop (rule 10): what changes play and what changes looks sit in
+// separate sections. Words with icons beside them (segment 14 step 5).
+TD.buildShop = function (game) {
+  var save = game.save;
+  var root = document.getElementById('shop-body');
+  root.innerHTML = '';
+  document.getElementById('shop-coins').textContent = save.coins;
+  function section(title) {
+    var h = document.createElement('h3'); h.textContent = title;
+    root.appendChild(h);
+  }
+  function row(label, detail, cost, canBuy, owned, fn) {
+    var d = document.createElement('div'); d.className = 'shop-row';
+    var l = document.createElement('span'); l.textContent = label + ' — ' + detail;
+    var b = document.createElement('button');
+    b.textContent = owned ? 'Owned' : cost + ' coins';
+    b.disabled = owned || !canBuy;
+    b.addEventListener('click', function () { if (fn()) TD.buildShop(game); });
+    d.appendChild(l); d.appendChild(b);
+    root.appendChild(d);
+  }
+  section('Tower strength');
+  TD.DATA.towerOrder.forEach(function (type) {
+    var lv = save.up[type];
+    row(TD.DATA.towers[type].name + ' +' + (lv + 1),
+      'damage +' + Math.round((1 + 0.25 * (lv + 1)) * 100 - 100) + '% (now +' + Math.round(0.25 * lv * 100) + '%)',
+      TD.upgradeCost(save, type), save.coins >= TD.upgradeCost(save, type), false,
+      function () { return TD.buyUpgrade(game, type); });
+  });
+  section('Tower looks');
+  Object.keys(TD.DATA.shop.skins).forEach(function (name) {
+    var owned = save.skinsOwned.indexOf(name) >= 0;
+    var worn = save.skin === name;
+    row(name + (worn ? ' (worn)' : ''), 'a new coat for every tower',
+      TD.skinCost(name), save.coins >= TD.skinCost(name), owned && worn,
+      function () { return TD.buySkin(game, name); });
+  });
+  section('The keep');
+  row('+25 starting gold', 'now +' + (save.keep.startGold * 25) + ' gold',
+    TD.keepCost(save, 'startGold'), save.coins >= TD.keepCost(save, 'startGold'), false,
+    function () { return TD.buyKeep(game, 'startGold'); });
+  var flameMax = save.keep.maxFlame + TD.DATA.startFlames >= TD.DATA.shop.keep.maxFlame.cap;
+  row('+1 max flame', 'now ' + (save.keep.maxFlame + TD.DATA.startFlames) + ' flames',
+    TD.keepCost(save, 'maxFlame'), save.coins >= TD.keepCost(save, 'maxFlame'), flameMax,
+    function () { return TD.buyKeep(game, 'maxFlame'); });
+};
+
+TD.showShop = function (game) {
+  TD.buildShop(game);
+  TD.showOverlay(game, 'overlay-shop');
+  game.paused = true;
 };
 
 TD.showSettings = function (game) {

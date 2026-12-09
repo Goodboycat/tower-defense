@@ -64,7 +64,7 @@ TD.render = function (game, ctx) {
   // towers (squash off under reduce motion, segment 03 step 10)
   game.towers.forEach(function (t) {
     var sq = (game.settings.reduceMotion || t.squash <= 0) ? 1 : 1 - t.squash * 0.18;
-    TD.drawTower(ctx, t.type, t.x, t.y, 48, 1 / Math.max(sq, 0.6), sq);
+    TD.drawTower(ctx, t.type, t.x, t.y, 48, 1 / Math.max(sq, 0.6), sq, game.save.skin);
   });
   // enemies, with health bars in the world
   game.enemies.forEach(function (e) {
@@ -93,7 +93,8 @@ TD.render = function (game, ctx) {
   ctx.restore();
   // diagnostics, updated every frame (proof-loop)
   TD.diag = {
-    frame: game.frame, gold: game.gold, flames: game.flames,
+    frame: game.frame, gold: game.gold, coins: game.save.coins,
+    flames: game.flames, score: game.score || 0,
     attack: game.attack, attacksCleared: game.attacksCleared,
     kills: game.kills, towers: game.towers.length,
     enemies: game.enemies.filter(function (e) { return !e.dead; }).length,

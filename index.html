@@ -63,6 +63,10 @@
   }
   .panel label { display: flex; align-items: center; gap: 8px; font-size: 16px; margin: 8px 0; }
   .panel input[type="checkbox"] { width: 22px; height: 22px; }
+  .panel h3 { font-size: 18px; margin: 14px 0 6px; text-align: left; }
+  .shop-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0; font-size: 15px; text-align: left; }
+  .shop-row button { padding: 6px 12px; font-size: 15px; white-space: nowrap; }
+  .shop-row button:disabled { opacity: 0.45; }
   #stage { position: relative; }
 </style>
 </head>
@@ -93,14 +97,26 @@
     <h2>&#9881; Settings</h2>
     <label><input type="checkbox" id="opt-motion"> Reduce motion and flashes</label>
     <p>Sound is off for now, by the owner's word.</p>
+    <div class="row"><button id="btn-erase">Erase saved data</button></div>
     <div class="row"><button id="btn-close-settings">Done</button></div>
+  </div>
+</div>
+
+<div id="overlay-shop" class="overlay hidden">
+  <div class="panel">
+    <h2>&#128717; Shop</h2>
+    <p>Coins kept: <span id="shop-coins">0</span></p>
+    <div id="shop-body"></div>
+    <div class="row"><button id="btn-close-shop">Done</button></div>
   </div>
 </div>
 
 <div id="overlay-fail" class="overlay hidden">
   <div class="panel">
     <h2>&#128293; The lantern fell</h2>
-    <p>Flames left: <span id="fail-flames">0</span> &middot; Gold kept: <span id="fail-gold">0</span></p>
+    <p>Score: <span id="fail-score">0</span> &middot; Best: <span id="fail-best">0</span></p>
+    <p>Coins kept: <span id="fail-coins">0</span> &middot; <span id="fail-next"></span></p>
+    <p>Flames left: <span id="fail-flames">0</span> &middot; Gold in hand: <span id="fail-gold">0</span></p>
     <div class="row"><button id="btn-restart-fail">Try again</button></div>
   </div>
 </div>
@@ -108,7 +124,9 @@
 <div id="overlay-win" class="overlay hidden">
   <div class="panel">
     <h2>&#127881; The garden holds</h2>
-    <p>Every attack turned back. Gold kept: <span id="win-gold">0</span></p>
+    <p>Score: <span id="win-score">0</span> &middot; Best: <span id="win-best">0</span></p>
+    <p>Coins kept: <span id="win-coins">0</span> &middot; <span id="win-next"></span></p>
+    <p>Every attack turned back. Gold in hand: <span id="win-gold">0</span></p>
     <div class="row"><button id="btn-restart-win">Play again</button></div>
   </div>
 </div>
@@ -116,6 +134,8 @@
 <script src="js/rng.js"></script>
 <script src="js/data.js"></script>
 <script src="js/art.js"></script>
+<script src="js/save.js"></script>
+<script src="js/shop.js"></script>
 <script src="js/enemies.js"></script>
 <script src="js/towers.js"></script>
 <script src="js/waves.js"></script>

@@ -56,6 +56,7 @@ TD.pickTarget = function (game, t) {
 
 TD.updateTower = function (game, t, dt, now) {
   var d = TD.DATA.towers[t.type];
+  var dmg = TD.upgradeDmg(game.save, t.type, d.dmg);
   t.cool -= dt;
   if (t.squash > 0) t.squash -= dt * 4;
   if (t.cool > 0) return;
@@ -70,13 +71,13 @@ TD.updateTower = function (game, t, dt, now) {
       var o = game.enemies[i];
       if (o.dead) continue;
       var dx = o.x - e.x, dy = o.y - e.y;
-      if (dx * dx + dy * dy <= R * R) TD.hurtEnemy(game, o, d.dmg, now, 6);
+      if (dx * dx + dy * dy <= R * R) TD.hurtEnemy(game, o, dmg, now, 6);
     }
     game.parts.push({ kind: 'boom', x: e.x, y: e.y, t: 0, dur: 0.3 });
     // brief freeze on a strong hit that kills (segment 03 step 4)
     if (e.dead) game.freezeT = 0.05;
   } else {
-    TD.hurtEnemy(game, e, d.dmg, now);
+    TD.hurtEnemy(game, e, dmg, now);
     if (d.slow > 0) e.slowUntil = now + d.slowSecs;
   }
 };
