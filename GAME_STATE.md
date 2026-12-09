@@ -36,8 +36,9 @@ Why: one-line arcade prompt; tower defense is named in the router's Type 2 list;
 - Workflow inputs: workflow/ (shared/, type-2 workflow, type-3 segments used, prompts/, WORK_RULES.md)
 
 ## Steps
-- [x] 0. Route and brief (this file, design/brief.md, workflow/ copy)
-- [ ] 1. Hook ladder (design/HOOK_LADDER.md)   <- next
+- [x] 0. Route and brief (this file, design/brief.md, workflow/ copy) (14e5347)
+- [x] 1. Hook ladder (design/HOOK_LADDER.md)
+- [ ] 2. The loop, with no menus (segments 01, 02)   <- next
 - [ ] 2. The loop, with no menus (segments 01, 02)
 - [ ] 3. Game feel (segment 03)
 - [ ] 4. Fun check (bot playtest + fun checks)
