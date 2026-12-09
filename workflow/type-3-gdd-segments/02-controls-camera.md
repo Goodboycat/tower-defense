@@ -27,7 +27,7 @@ Controls feel late, floaty or stiff; touch is missing; the camera hides what mat
 ## Done checks
 
 - [ ] Every action works by keyboard and by touch, proven with real input in Playwright at 1280x720 and 390x844.
-- [ ] Holding a direction moves the player the expected distance (bot playtest: distance under held input).
+- [ ] Holding a direction moves the player the expected distance (your own runs: distance under held input).
 - [ ] A press made just before landing still triggers the jump or action.
 - [ ] On the phone screenshot, no control covers the player or the thing they must watch.
 - [ ] The camera keeps the player and the next threat on screen in a captured sequence of a fast move.
@@ -38,4 +38,3 @@ Controls feel late, floaty or stiff; touch is missing; the camera hides what mat
 - threejs-game-skills: input and camera rig in its scaffold; game-feel order (read in depth, game-feel in part).
 - emilkowalski/skills: gestures and mobile-native (headings read).
 - awesome-copilot game-engine: controls reference (headings read).
-
