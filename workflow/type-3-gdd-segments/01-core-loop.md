@@ -26,7 +26,7 @@ The game has no clear thing to do, is boring in the first 30 seconds, or does no
 
 - [ ] The loop contract is one sentence with all five parts filled.
 - [ ] Someone who has not read the code names the objective after 10 seconds of a screen recording or frame sequence.
-- [ ] The bot playtest scores at least once, and a reckless run fails.
+- [ ] Your own runs score at least once, and a reckless run fails.
 - [ ] Restart takes under two seconds.
 - [ ] None of the seven fun checks of the proof loop is true.
 - [ ] The main verb cannot be skipped: a run with that input disabled makes no progress.
@@ -36,4 +36,3 @@ The game has no clear thing to do, is boring in the first 30 seconds, or does no
 - threejs-game-skills: loop contract, fun checks, bot playtest (read in depth).
 - Claude-Code-Game-Studios: genre sheets with "break it when" rules (two read in full, the rest by name).
 - game-creator: plan before code (read in depth).
-
