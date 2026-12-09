@@ -39,6 +39,7 @@ The builder prompt (`tools/build-brain.mjs`) is written from these and keeps the
 
 ## art
 - The logo, the banner and every other picture of a game are made with procedural art: code draws on a canvas in the game's palette, shapes and hero, and a screenshot makes the PNG. No image model, no stock picture.
+- All art is procedural art: code draws it, then a screenshot is taken and extracted as a PNG.
 - A built game carries `art/art.js`, `art/icon.html` (512x512) and `art/banner.html` (1280x720); `tools/art-shot.mjs` writes the PNGs and fails on a flat or wrongly sized canvas.
 
 ## sound
