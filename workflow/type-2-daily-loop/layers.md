@@ -25,7 +25,7 @@ An artefact (5a) changes how the game is played, is never bought, is not in the 
 Small bar stops after layer 3, Polished after layer 7, Premium at 10.
 The user's words pull a later layer forward: "with daily challenges" builds layer 7 right after layer 3.
 
-## Places of layer 3 (game rules 17 to 20)
+## Places of layer 3 (game rules 19 to 22)
 
 Layer 3 unlocks variety by place. Before its code, `design/places.md` holds these two tables, built as segment `06-level-design` says:
 
