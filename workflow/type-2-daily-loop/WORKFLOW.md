@@ -25,7 +25,7 @@ Add the seeded random, test hooks and diagnostics of the proof loop. Use segment
 
 **3. Make it feel good.** Segment `03-game-feel`: response on every input, on every hit, on failure, before anything else is added.
 
-**4. Check the loop is fun.** Run the bot playtest and the fun checks of the proof loop. A failed fun check changes the loop; no layer covers it.
+**4. Check the loop is fun.** Run the fun checks of the proof loop. No bot playtest here: the bot playtest is the last thing, after all tasks (step 8). A failed fun check changes the loop; no layer covers it.
 
 **5. Show the user.** Reply with the build and five lines on the guesses. Keep going unless they object.
 
@@ -34,7 +34,7 @@ Add the seeded random, test hooks and diagnostics of the proof loop. Use segment
 **7. Raise to the bar.** Polished: segments `08-visual-look`, `13-audio`, `14-ui-hud-menus`, `15-onboarding-difficulty`.
 Premium: also the visual scorecard of `08`, and `09-vfx-animation`.
 
-**8. Release check.** A bot playtest of several minutes, then `17-performance-release`.
+**8. Release check.** A bot playtest of several minutes — the last thing, after all tasks — then `17-performance-release`.
 For a phone app, the research names Expo skills, read by headings only (`../REPOS.md`).
 
 ## Splitting across chats
