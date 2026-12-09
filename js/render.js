@@ -43,6 +43,11 @@ TD.render = function (game, ctx) {
     if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   });
   ctx.stroke();
+  // second dirt tone: speckles along the path
+  ctx.fillStyle = '#54371f';
+  game.speckles.forEach(function (s) {
+    ctx.beginPath(); ctx.arc(s.x, s.y, 3, 0, 7); ctx.fill();
+  });
   // grid hint on buildable cells, faint
   ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1;
   for (var c = 0; c <= TD.DATA.cols; c++) {
@@ -56,18 +61,18 @@ TD.render = function (game, ctx) {
   var crumble = game.state === 'dying' ? 1 - game.deathT / TD.DATA.deathSecs : (game.state === 'over' ? 1 : 0);
   TD.drawLantern(ctx, lx, ly - 6, 48, game.time, crumble);
   TD.drawEmber(ctx, lx - 34, ly + 8, 40, game.time, 1 - game.emberSquash * 0.25);
-  // towers
+  // towers (squash off under reduce motion, segment 03 step 10)
   game.towers.forEach(function (t) {
-    var sq = t.squash > 0 ? 1 - t.squash * 0.18 : 1;
+    var sq = (game.settings.reduceMotion || t.squash <= 0) ? 1 : 1 - t.squash * 0.18;
     TD.drawTower(ctx, t.type, t.x, t.y, 48, 1 / Math.max(sq, 0.6), sq);
   });
   // enemies, with health bars in the world
   game.enemies.forEach(function (e) {
     if (e.dead) return;
     var hurt = game.time < e.hurtUntil;
-    var sq = 1 + Math.sin(e.t * 10) * 0.06;
+    var sq = game.settings.reduceMotion ? 1 : 1 + Math.sin(e.t * 10) * 0.06 - (e.squash > 0 ? e.squash * 0.15 : 0);
     TD.drawEnemy(ctx, e.type, e.x, e.y, 46, e.t, 1 / sq, sq);
-    if (hurt) {
+    if (hurt && !game.settings.reduceMotion) {
       ctx.globalAlpha = 0.5; ctx.fillStyle = '#fff';
       ctx.beginPath(); ctx.arc(e.x, e.y, 18, 0, 7); ctx.fill();
       ctx.globalAlpha = 1;
@@ -78,6 +83,13 @@ TD.render = function (game, ctx) {
     }
   });
   TD.drawParts(game, ctx);
+  // win burst: a gold ring swelling from the lantern (segment 03 step 8)
+  if (game.winBurst > 0) {
+    ctx.globalAlpha = game.winBurst;
+    ctx.strokeStyle = '#ffe9a3'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(11.5 * TD.DATA.cell, 6.5 * TD.DATA.cell, (1 - game.winBurst) * 220 + 20, 0, 7); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
   ctx.restore();
   // diagnostics, updated every frame (proof-loop)
   TD.diag = {

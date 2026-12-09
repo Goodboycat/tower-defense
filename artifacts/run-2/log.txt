@@ -1,0 +1,7 @@
+squash peak captured
+boom peak captured, kills=1
+shake captured, flames=0
+fail screen after death animation
+win burst captured, state=won
+shake under reduce motion: 0
+errors: 0

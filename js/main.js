@@ -10,15 +10,27 @@ TD.newGame = function (seed) {
   for (var i = 0; i < 40; i++) {
     decor.push({ x: rng() * 576, y: rng() * 384, k: Math.floor(rng() * 3) });
   }
+  // darker speckles along the path: a second tone for the dirt
+  var speckles = [];
+  var path = TD.DATA.path;
+  for (var s = 0; s < path.length - 1; s++) {
+    for (var j = 0; j < 12; j++) {
+      var t = j / 12;
+      speckles.push({
+        x: ((path[s][0] + 0.5) + (path[s + 1][0] - path[s][0]) * t) * TD.DATA.cell + (rng() - 0.5) * 28,
+        y: ((path[s][1] + 0.5) + (path[s + 1][1] - path[s][1]) * t) * TD.DATA.cell + (rng() - 0.5) * 28,
+      });
+    }
+  }
   return {
-    seed: seed || 1234, rng: rng, decor: decor,
+    seed: seed || 1234, rng: rng, decor: decor, speckles: speckles,
     state: 'title', paused: false,
     gold: TD.DATA.startGold, flames: TD.DATA.startFlames,
     attack: 0, attacksCleared: 0, kills: 0,
     towers: [], enemies: [], queue: [], parts: [], shots: [],
     selected: 'dart', spawnT: 0, attackActive: false, breatherT: 0,
     openingT: 0, deathT: 0, shake: 0, emberSquash: 0, hintShown: true,
-    settings: { reduceMotion: false },
+    settings: { reduceMotion: false }, freezeT: 0, winBurst: 0,
     frame: 0, time: 0, won: false, lost: false,
   };
 };
@@ -28,6 +40,7 @@ TD.restart = function (game) {
   fresh.settings = game.settings;
   fresh.hintShown = false; // returning players are not taught again
   Object.keys(fresh).forEach(function (k) { game[k] = fresh[k]; });
+  TD.hideOverlays(game);
   TD.refreshUI(game);
 };
 
@@ -47,6 +60,10 @@ TD.update = function (game, dt) {
   game.frame++;
   game.time += dt;
   if (game.paused) return;
+  // brief freeze on a strong hit (segment 03 step 4): time stops, the
+  // picture stays, so the hit reads.
+  if (game.freezeT > 0) { game.freezeT -= dt; return; }
+  if (game.winBurst > 0) game.winBurst -= dt * 0.8;
   if (game.emberSquash > 0) game.emberSquash -= dt * 3;
   if (game.state === 'opening') {
     game.openingT -= dt;
@@ -92,6 +109,12 @@ TD.update = function (game, dt) {
     TD.refreshUI(game);
     if (game.attack >= TD.DATA.attacks) {
       game.state = 'won'; game.won = true;
+      // the win gets the biggest response in the game (segment 03 step 8)
+      game.winBurst = 1;
+      for (var w = 0; w < 14; w++) {
+        var a = w / 14 * Math.PI * 2;
+        game.parts.push({ kind: 'pop', x: 11.5 * TD.DATA.cell + Math.cos(a) * 40, y: 6.5 * TD.DATA.cell + Math.sin(a) * 40, t: 0, dur: 0.8 });
+      }
       document.getElementById('win-gold').textContent = game.gold;
       TD.showOverlay(game, 'overlay-win');
     } else {

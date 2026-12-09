@@ -11,26 +11,34 @@ TD.spawnEnemy = function (game, type, attack) {
     type: type, x: wp[0].x - TD.DATA.cell, y: wp[0].y, wp: wp, wi: 1,
     hp: hp, maxHp: hp, speed: d.speed * TD.DATA.cell, gold: d.gold,
     slowUntil: 0, hurtUntil: 0, dead: false, t: Math.random() * 10,
-    splitDone: false,
+    splitDone: false, spawnT: 0, squash: 0, dx: 1, dy: 0,
   };
 };
 
 TD.updateEnemy = function (game, e, dt, now) {
   if (e.dead) return;
   e.t += dt;
-  var sp = e.speed * (now < e.slowUntil ? 0.6 : 1);
+  e.spawnT += dt;
+  if (e.squash > 0) e.squash -= dt * 4;
+  // motion curve: quick start, soft stop — ramp in over half a second
+  var ramp = Math.min(1, e.spawnT / 0.5);
+  var sp = e.speed * ramp * (now < e.slowUntil ? 0.6 : 1);
   var target = e.wp[e.wi];
   if (!target) { e.reached = true; return; }
   var dx = target.x - e.x, dy = target.y - e.y;
   var dist = Math.sqrt(dx * dx + dy * dy);
   var step = sp * dt;
   if (dist <= step) { e.x = target.x; e.y = target.y; e.wi++; }
-  else { e.x += dx / dist * step; e.y += dy / dist * step; }
+  else { e.dx = dx / dist; e.dy = dy / dist; e.x += e.dx * step; e.y += e.dy * step; }
 };
 
-TD.hurtEnemy = function (game, e, dmg, now) {
+TD.hurtEnemy = function (game, e, dmg, now, kb) {
   e.hp -= dmg;
   e.hurtUntil = now + 0.12;
+  e.squash = 1; // squash on hit (segment 03 step 3)
+  if (kb) { // knock-back along the path, away from the way forward
+    e.x -= e.dx * kb; e.y -= e.dy * kb;
+  }
   if (e.hp <= 0 && !e.dead) {
     e.dead = true;
     game.gold += e.gold;

@@ -40,7 +40,8 @@ Why: one-line arcade prompt; tower defense is named in the router's Type 2 list;
 - [x] 0. Route and brief (this file, design/brief.md, workflow/ copy) (14e5347)
 - [x] 1. Hook ladder (design/HOOK_LADDER.md)
 - [x] 2. The loop, with no menus (segments 01, 02) (proof run-1)
-- [ ] 3. Game feel (segment 03)   <- next
+- [x] 3. Game feel (segment 03) (proof run-2)
+- [ ] 4. Fun check (bot playtest + fun checks)   <- next
 - [ ] 4. Fun check (bot playtest + fun checks)
 - [ ] 5. Show the user
 - [ ] 6a. Layer 1: score and best (segment 14) + save + shop (rules 1, 9, 10)
@@ -50,7 +51,6 @@ Why: one-line arcade prompt; tower defense is named in the router's Type 2 list;
 - [ ] 8. Release check (bot playtest of several minutes, segment 17)
 
 ## Known problems
-- The dirt path is one flat tone; a second tone would read better (seen in run-1).
 - The Dart tower's face is small at play size (seen in run-1).
 
 ## Waiting on

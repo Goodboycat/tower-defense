@@ -70,9 +70,11 @@ TD.updateTower = function (game, t, dt, now) {
       var o = game.enemies[i];
       if (o.dead) continue;
       var dx = o.x - e.x, dy = o.y - e.y;
-      if (dx * dx + dy * dy <= R * R) TD.hurtEnemy(game, o, d.dmg, now);
+      if (dx * dx + dy * dy <= R * R) TD.hurtEnemy(game, o, d.dmg, now, 6);
     }
     game.parts.push({ kind: 'boom', x: e.x, y: e.y, t: 0, dur: 0.3 });
+    // brief freeze on a strong hit that kills (segment 03 step 4)
+    if (e.dead) game.freezeT = 0.05;
   } else {
     TD.hurtEnemy(game, e, d.dmg, now);
     if (d.slow > 0) e.slowUntil = now + d.slowSecs;
