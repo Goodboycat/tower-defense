@@ -17,7 +17,8 @@ const errs = [];
 const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
 p.on('pageerror', e => errs.push('pageerror: ' + e));
 p.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
-await p.goto('file://' + dir + '/index.html');
+const url = dir.startsWith('http') ? dir : 'file://' + dir + '/index.html';
+await p.goto(url);
 await p.waitForTimeout(500);
 async function clickCell(c, r) {
   const box = await p.locator('#c').boundingBox();

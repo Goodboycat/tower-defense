@@ -1,0 +1,2 @@
+competent: 238s, state=won attack=8 attacksCleared=5 kills=122 gold=539 flames=12 towers=12 firstKillAt=7.041s longestStall=8s frames=14310
+errors: 0
