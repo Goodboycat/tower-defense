@@ -23,7 +23,7 @@ The prompt asks for levels, a map, stages or procedural generation, or the space
 8. Generated levels: build from hand-made chunks, each tagged with a difficulty, on the seeded random, and reject any layout a bot cannot finish.
 9. Add a test hook to load any level by name, and for generated levels by seed.
 
-## Places, patterns, wow (game rules 17 to 20)
+## Places, patterns, wow (game rules 19 to 22)
 
 Write both tables in `design/places.md` before building a place; a row is filled before its code exists.
 
@@ -58,4 +58,3 @@ Write both tables in `design/places.md` before building a place; a row is filled
 - threejs-game-skills: level or encounter plan in the gameplay systems skill (read).
 - Claude-Code-Game-Studios: level template and level team order (headings read).
 - awesome-copilot game-engine: tilemap reference (headings read).
-
