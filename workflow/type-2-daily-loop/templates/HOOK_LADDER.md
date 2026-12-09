@@ -23,7 +23,7 @@ Build from the bottom: a rung waits until the one below it passes.
 
 ## Where the numbers come from
 
-Before real players exist, measure with the bot playtest and your own runs, and say so. A pass mark is a guess, tagged `(guessed)`.
+Before real players exist, measure with your own runs, and say so. A pass mark is a guess, tagged `(guessed)`.
 Day and week numbers need players: leave them blank until there are some, never invented.
 
 Count events locally first (in `localStorage`); sending them anywhere is the owner's decision.
@@ -45,4 +45,3 @@ Count events locally first (in `localStorage`); sending them anywhere is the own
 | Session | speed rises, new obstacle every 30 s | risk the coin line or stay safe | runs per session | 6 (guessed) |
 | Day | same seeded track for everyone today | learn today's track | (needs players) | |
 | Week | not built | | | |
-
