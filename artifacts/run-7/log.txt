@@ -1,0 +1,9 @@
+coins earned from real play: 6
+shop shows: "🛍 Shop\n\nCoins kept: 500\n\nTower strength\nDart +1 — damage +25% (now +0%)\n60 coins\nCannon +1 — damage +25% (now +0%)\n90 coins\nFrost +1 — damage +25% (now +0%)\n75 coins\nThe keep\n+25 starting gold — now "
+after Dart +1: up.dart=1 coins=440
+looks shows: "🎨 Looks\n\nCoins kept: 440\n\nmoss — a new coat for every tower\n80 coins\nember — a new coat for every tower\n120 coins\nbrass — a new coat for every tower\n160 coins\n"
+after moss skin: skin=moss coins=360
+fail screen: "🔥 The lantern fell\n\nScore: 20 · Best: 20\n\nCoins kept: 366 · You can buy +25 starting gold now\n\nFlames left: 0 · Gold in hand: 112\n\nTry again"
+after reload: up.dart=1 skin=moss coins=366 best=20
+after erase: save=null
+errors: 0

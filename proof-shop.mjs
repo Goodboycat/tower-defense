@@ -45,8 +45,13 @@ await p.waitForTimeout(400);
 await p.screenshot({ path: out + '/shop-desktop.png' });
 const shopText = await p.locator('#overlay-shop').innerText();
 note('shop shows: ' + JSON.stringify(shopText.slice(0, 200)));
-if (!shopText.includes('Tower strength') || !shopText.includes('Tower looks') || !shopText.includes('The keep')) {
+// rule 10: what changes play and what changes looks sit in separate
+// windows — the shop holds strength and the keep only
+if (!shopText.includes('Tower strength') || !shopText.includes('The keep')) {
   throw new Error('shop sections missing');
+}
+if (shopText.includes('Tower looks') || shopText.includes('moss')) {
+  throw new Error('looks leaked into the shop window');
 }
 // buy Dart +1 (first row button)
 await p.locator('#shop-body .shop-row button').first().click();
@@ -54,15 +59,26 @@ await p.waitForTimeout(200);
 let save = await p.evaluate(() => JSON.parse(localStorage.getItem('tower-defense-save-v1')));
 note('after Dart +1: up.dart=' + save.up.dart + ' coins=' + save.coins);
 if (save.up.dart !== 1 || save.coins !== 440) throw new Error('upgrade buy failed');
-// buy the moss skin (first row of the Tower looks section)
-await p.locator('#shop-body .shop-row button').nth(3).click();
+await p.click('#btn-close-shop');
+await p.waitForTimeout(200);
+// open Looks with real input (the palette icon, fourth HUD button)
+await p.locator('#hud .icon-btn').nth(3).click();
+await p.waitForTimeout(400);
+await p.screenshot({ path: out + '/looks-desktop.png' });
+const looksText = await p.locator('#overlay-looks').innerText();
+note('looks shows: ' + JSON.stringify(looksText.slice(0, 160)));
+if (!looksText.includes('moss') || !looksText.includes('ember') || !looksText.includes('brass')) {
+  throw new Error('looks window lacks the skins');
+}
+// buy the moss skin (first row of the Looks window)
+await p.locator('#looks-body .shop-row button').first().click();
 await p.waitForTimeout(200);
 save = await p.evaluate(() => JSON.parse(localStorage.getItem('tower-defense-save-v1')));
 note('after moss skin: skin=' + save.skin + ' coins=' + save.coins);
 if (save.skin !== 'moss' || save.coins !== 360) throw new Error('skin buy failed');
-await p.click('#btn-close-shop');
+await p.click('#btn-close-looks');
 await p.waitForTimeout(200);
-if (await p.evaluate(() => TD.game.paused)) throw new Error('shop close did not resume');
+if (await p.evaluate(() => TD.game.paused)) throw new Error('looks close did not resume');
 // fail the run for real: one flame, a pest at the exit
 await p.evaluate(() => {
   TD.game.flames = 1;
@@ -104,6 +120,11 @@ await m.waitForTimeout(600);
 await m.locator('#hud .icon-btn').nth(2).click();
 await m.waitForTimeout(400);
 await m.screenshot({ path: out + '/shop-mobile.png' });
+await m.click('#btn-close-shop');
+await m.waitForTimeout(200);
+await m.locator('#hud .icon-btn').nth(3).click();
+await m.waitForTimeout(400);
+await m.screenshot({ path: out + '/looks-mobile.png' });
 await m.close();
 await b.close();
 note('errors: ' + errs.length);

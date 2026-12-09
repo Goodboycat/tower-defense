@@ -52,7 +52,9 @@ Why: one-line arcade prompt; tower defense is named in the router's Type 2 list;
 - 2026-12-09 Layer 2: first-minute script and curve in design/difficulty.md. Teaching order: build hint first (pulsing ring + six words, in the world), sign hint after the first tower; save.taught skips both for returning players. Quiet help: after two fails at the same attack its pests are 10% weaker, no label. Curve raised after measurement: hp scale 0.18 -> 0.25, attacks 7-8 grown to [13,5] and [15,7] (competent bot won the 0.18 curve with 19 flames; the 0.25 re-run won with 2).
 - [x] 6b. Layer 2: difficulty curve (segment 15, design/difficulty.md) (proof run-5)
 - [x] 6c. Layer 3: variety by place (segments 05, 06) (proof run-6)
-- [ ] 7. Raise to the bar (Small: nothing beyond layers 0-3 + the rules)   <- next
+- 2026-12-09 Step 7 audit: all 20 rules checked. Fixed: rule 10 (Shop and Looks are now separate windows), rule 13 (icons beside every shop row's words), rule 8 (panels fade/scale in, 0.25 s), files rule (split art.js/main.js/ui.js into actors.js, boot.js, shop-ui.js; every js file now under 300 lines and 10 kB). Not met at Small bar, recorded: rule 11 (obstacle sets of five drawn blind — written for a flyer/runner; variety here is the curve + places), rule 14 (artefacts — Polished layer 5a), rule 20 (music of a place — no audio until the owner lifts the hold). Partly met: rule 5 (no discrete event strictly every 10-15 s), rule 19 (visual wow only, music/silence out with the audio hold), rule 12 (no sound/music controls — there is no audio to control).
+- [x] 7. Raise to the bar (Small: nothing beyond layers 0-3 + the rules) (proof run-7)
+- [ ] 8. Release check (bot playtest of several minutes, segment 17)   <- next
 - [ ] 6c. Layer 3: variety by place (segments 05, 06)
 - [ ] 7. Raise to the bar (Small: nothing beyond layers 0-3 + the rules)
 - [ ] 8. Release check (bot playtest of several minutes, segment 17)
