@@ -34,8 +34,8 @@ Avoid: everything the user rejected, in their words.
 Build order: riskiest part first.
 ```
 
-Sources: the loop contract and the two time lines, threejs-game-skills; rule 1, the seven-feature cap, "Out of scope", "Avoid" and "Build order",
-Claude-Code-Game-Studios; rule 1 also VibeGame's goal file.
+Sources: the loop contract and the two time lines, threejs-game-skills; rule 3, the seven-feature cap, "Out of scope", "Avoid" and "Build order",
+Claude-Code-Game-Studios; rule 3 also VibeGame's goal file.
 
 A brief without pressure and consequence is a scene, not a game: add both before writing code.
 
@@ -49,4 +49,3 @@ Build the seam first, for it is the reason the mashup exists. (From Claude-Code-
 
 When the prompt lists more than seven features, build the seven the loop cannot work without and move the rest to "Out of scope".
 Say so in the first reply; they return as later steps.
-
