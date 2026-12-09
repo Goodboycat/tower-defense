@@ -42,7 +42,7 @@ A run reaches a new place by play alone, with no cut; the number of layer 3 coun
 ## Adding one layer
 
 1. Write the layer's row from `design/HOOK_LADDER.md` into `GAME_STATE.md` as the current step.
-2. Record the number before the change (bot playtest plus your own runs).
+2. Record the number before the change (your own runs).
 3. Build the smallest version. Use the segment named in the table.
 4. Add a test hook state for it (for example `shop-open`, `daily-start`).
 5. Run the proof loop. Capture the new screen and active play on 1280x720 and 390x844.
@@ -68,4 +68,3 @@ The bot and your own play measure layers 0 to 6: say which. Layers 7 to 10 need 
 - Economy, difficulty-curve and live-ops templates: Claude-Code-Game-Studios (headings read).
 - Bot playtest metrics: threejs-game-skills.
 - The layer order, the stop points and the pass numbers are this project's own: starting guesses, not yet checked on a real game.
-
