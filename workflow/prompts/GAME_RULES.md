@@ -6,7 +6,7 @@ The builder prompt (`tools/build-brain.mjs`) is written from these and keeps the
 ## game rules
 
 1. **Repos.** Build the game from the repos in `game-workflows/REPOS.md`. The builder reads the repo each step names — the genre sheet before the brief, the effect catalogue before a new effect, the material spec before code, the HUD and menu critique before the release check — and follows what they say instead of guessing. A named repo is never skipped for not having been opened.
-2. **Licences.** Every repo, library, font, sound and picture the game uses is listed in `CREDITS.md` with its licence, and the game does what the licence requires: credit where it asks for credit, its licence text where it asks for it, nothing it forbids. A thing whose licence the game cannot meet is not used.
+2. **Licences.** Licence first: only CC0, public domain, MIT-like, or CC BY (credit kept in the index). No share-alike, no non-commercial, no 'may not be redistributed'. If the licence file was not read, the asset does not go in. Nothing ripped from a shipped game: animation data, sprites, sounds and effects taken out of a shipped game's files are the publisher's copyright; facts are free (move lists, frame counts). One index per folder (`index.json`, one entry per line). The server writes `CREDITS.md`, never the model, which invents credits. It lists only what the game's own files use; a game that uses nothing from anyone says so. The game does what the licence requires: credit where it asks for credit, its licence text where it asks for it, nothing it forbids. A thing whose licence the game cannot meet is not used.
 3. **Reward.** A high score alone is forbidden. The player keeps what a run earns (currency, levels, unlocks), saved on the device, and every run ends showing how near the next unlock is.
 4. **UI material.** Every panel, button, bar and number is made of the hero's own material and moves like it (paper unrolls, a flame flickers, a seal stamps). A plain rounded rectangle with text is a fault.
 5. **Birth.** The menu is the first scene of the game: the hero alive in its world, the start control part of that scene.
@@ -35,7 +35,11 @@ The builder prompt (`tools/build-brain.mjs`) is written from these and keeps the
 - A tutorial guides the doing and never stops the game: no pause, no modal, no instruction page. A hint is six words or an icon beside the thing, gone once used.
 
 ## animation
-- Every animation is timed and smooth: lengths in elapsed time, beats at chosen moments, eased and blended, no pops (`library/anim3d/PROMPT.md`).
+- Every animation is timed and smooth: timed means each key sits at a chosen second and the three shapes land on chosen beats; smooth means eased keys, no pop, no slide, and a clean blend in from and out to the base pose (`library/anim3d/PROMPT.md`).
+- A clip is done only when its strip was looked at. A contact sheet alone is not a pass.
+- A sheet of 8 to 10 moments cannot show timing and speed, popping between keys, foot sliding, a loop's seam, easing, or a limb passing through the body between two sampled moments.
+- Judge a clip so: the pose reads as the move in silhouette; wind-up, hit and recovery are three different shapes; feet stay on the floor unless airborne; no limb goes through the body; a loop's last frame matches its first. At most 3 rounds per clip, then mark it rough with what is wrong.
+- Retiming is the first fix for a pop, before any new pose.
 - Animation frames are procedural art too: code draws each frame, then a screenshot is taken and the frames are extracted as PNGs.
 - To make an animation, make it long, then increase the speed and cut the unnecessary frames.
 - When correcting frames, divide the animation frame by frame and take a screenshot, then edit, redo again until the animation is fixed.
